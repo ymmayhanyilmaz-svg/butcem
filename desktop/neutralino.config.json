@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "tr.butcem.app",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "port": 47219,
+  "documentRoot": "/resources/",
+  "url": "/",
+  "enableServer": true,
+  "injectGlobals": true,
+  "enableNativeAPI": true,
+  "nativeAllowList": ["app.*", "os.showSaveDialog", "os.getPath", "filesystem.writeFile"],
+  "tokenSecurity": "one-time",
+  "logging": { "enabled": false, "writeToLogFile": false },
+  "globalVariables": {},
+  "modes": {
+    "window": {
+      "title": "Bütçem",
+      "width": 1100,
+      "height": 820,
+      "minWidth": 360,
+      "minHeight": 560,
+      "center": true,
+      "icon": "/resources/icon-512.png",
+      "enableInspector": false,
+      "resizable": true,
+      "exitProcessOnClose": true
+    }
+  },
+  "cli": {
+    "binaryName": "Butcem",
+    "resourcesPath": "/resources/",
+    "extensionsPath": "/extensions/",
+    "clientLibrary": "/resources/neutralino.js",
+    "binaryVersion": "6.5.0",
+    "clientVersion": "6.5.0"
+  }
+}

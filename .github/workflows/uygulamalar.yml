@@ -1,0 +1,109 @@
+name: Uygulamaları derle
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "tools/**", "desktop/neutralino.config.json", "android-app/**", "fonts/**", ".github/workflows/uygulamalar.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Web dosyalarını hazırla
+        working-directory: android-app
+        run: |
+          npm install --no-audit --no-fund
+          python3 ../tools/build_app.py android www
+          npx esbuild cap-entry.js --bundle --minify --format=iife --outfile=www/cap.js
+          npx cap add android
+          mkdir -p assets
+          cp ../icon-512.png assets/icon.png
+          cp ../icon-512.png assets/splash.png
+      - name: Simgeler
+        working-directory: android-app
+        continue-on-error: true
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#b8f5d0' --splashBackgroundColor '#b8f5d0'
+      - name: APK derle
+        working-directory: android-app
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../Butcem-Android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: Butcem-Android.apk }
+
+  masaustu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Derle
+        working-directory: desktop
+        run: |
+          npx -y @neutralinojs/neu@11.8.0 update
+          python3 ../tools/build_app.py desktop resources
+          npx -y @neutralinojs/neu@11.8.0 build --release --embed-resources
+      - name: Paketle
+        run: |
+          D=desktop/dist/Butcem
+          mkdir out
+          cp $D/Butcem-win_x64.exe out/Butcem-Windows.exe
+          # Mac .app paketi
+          A="pkg/Bütçem.app/Contents"
+          mkdir -p "$A/MacOS" "$A/Resources"
+          cp $D/Butcem-mac_universal "$A/MacOS/Butcem"
+          chmod +x "$A/MacOS/Butcem"
+          cat > "$A/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleName</key><string>Bütçem</string>
+            <key>CFBundleDisplayName</key><string>Bütçem</string>
+            <key>CFBundleIdentifier</key><string>tr.butcem.app</string>
+            <key>CFBundleVersion</key><string>1.0.0</string>
+            <key>CFBundleShortVersionString</key><string>1.0.0</string>
+            <key>CFBundleExecutable</key><string>Butcem</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleIconFile</key><string>icon.icns</string>
+            <key>LSMinimumSystemVersion</key><string>10.13</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict></plist>
+          PLIST
+          sed -i 's/^          //' "$A/Info.plist"
+          python3 -m pip install --quiet pillow
+          python3 -c "from PIL import Image; Image.open('icon-512.png').save('$A/Resources/icon.icns')"
+          (cd pkg && zip -qry ../out/Butcem-Mac.zip "Bütçem.app")
+          # Linux
+          mkdir -p lin/Butcem && cp $D/Butcem-linux_x64 lin/Butcem/Butcem && chmod +x lin/Butcem/Butcem
+          tar -czf out/Butcem-Linux.tar.gz -C lin Butcem
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: masaustu, path: out/* }
+
+  yayinla:
+    needs: [android, masaustu]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dosyalar, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Bütçem 1.${{ github.run_number }}
+          make_latest: true
+          body: |
+            **İndir:** Windows → Butcem-Windows.exe · Android → Butcem-Android.apk · Mac → Butcem-Mac.zip · Linux → Butcem-Linux.tar.gz
+            Uygulama internetsiz çalışır, veriler yalnızca kendi cihazınızda saklanır.
+          files: dosyalar/*

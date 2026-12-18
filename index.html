@@ -257,7 +257,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
         <li><b>iPhone (Safari):</b> alttaki Paylaş düğmesi → <b>Ana Ekrana Ekle</b>.</li>
         <li><b>Android (Chrome):</b> sağ üstteki ⋮ menüsü → <b>Ana ekrana ekle</b>.</li>
       </ol>
-      <p class="note" style="margin-top:8px">Böylece Bütçem simgesine dokunarak tek dokunuşla açılır.</p>
+      <p class="note" style="margin-top:8px">Böylece Bütçem simgesine dokunarak tek dokunuşla açılır. Windows, Mac ve Android için kurulabilir sürüm: <a href="https://ymmayhanyilmaz-svg.github.io/butcem/indir.html" target="_blank" rel="noopener">indirme sayfası</a>.</p>
     </div>
     <div id="pending"></div>
     <div class="grid">
@@ -321,6 +321,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
     <hr>
     <h2>Verileriniz</h2>
     <p class="note" id="where" style="margin-top:-6px"></p>
+    <p class="getapp" style="margin:8px 0 0">Bilgisayara (Windows, Mac) ya da Android telefona kurulan, internetsiz çalışan sürüm: <a href="https://ymmayhanyilmaz-svg.github.io/butcem/indir.html" target="_blank" rel="noopener"><b>Uygulamayı indir</b></a></p>
     <p style="margin:8px 0 0">Telefon değiştirirken ya da tarayıcı verisi silinmeden önce yedek alın; yedeği başka bir telefonda yükleyerek her şeyi geri getirin.</p>
     <div class="bk">
       <button class="btn" id="bkdl" type="button">Yedeği indir</button>
@@ -558,6 +559,7 @@ const MONTHS=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağust
 const FREQ={1:"Her ay",3:"3 ayda bir",6:"6 ayda bir",12:"Yılda bir"};
 const TABS=["ozet","islemler","rapor","plan","hesap"],SECS=["ozet","islemler","rapor","hedefler","butce","kategoriler","veri","hesap"],GROUP={plan:["hedefler","butce","kategoriler","veri"]},ALIAS={hedefler:"plan",butce:"plan"};
 const LS="butcem.v1";
+const APP=window.BUTCEM_APP||""; // "desktop" | "android" | "" (web)
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",maximumFractionDigits:n%1?2:0}).format(n);
@@ -1013,7 +1015,7 @@ function demoD(list,d){
 
 // ---- install help & backup ----
 {const k="butcem.inst";let off=false;try{off=localStorage.getItem(k)==="1"}catch(e){}
- if(!off&&!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){$("inst").hidden=false}
+ if(!APP&&!off&&!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){$("inst").hidden=false}
  $("instX").onclick=()=>{$("inst").hidden=true;try{localStorage.setItem(k,"1")}catch(e){}}}
 function backupJson(){return JSON.stringify({app:"butcem",v:1,date:today(),txs,budgets,...lists})}
 $("bkdl").onclick=async()=>{if(!dl){toast("Bu görünümde indirme yok; Kopyala'yı kullanın");return}await save(`butcem-yedek-${today()}.json`,backupJson())};
@@ -1192,7 +1194,14 @@ const NDEF={lead:1,hour:9,on:false,types:{rec:true,card:true,loan:true,debt:true
 let nset=NDEF;try{nset={...NDEF,...JSON.parse(localStorage.getItem(NK)||"{}")};nset.types={...NDEF.types,...(nset.types||{})}}catch(e){}
 const saveN=()=>{try{localStorage.setItem(NK,JSON.stringify(nset))}catch(e){}};
 const TYPES={rec:"Tekrarlayan ödemeler",card:"Kredi kartı son ödeme",loan:"Kredi taksitleri",debt:"Kişisel borç vadeleri",goal:"Hedef tarihleri",budget:"Bütçe limiti uyarıları"};
-const canNotify=()=>"Notification" in window&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost");
+const NB=()=>APP==="android"&&window.BCap&&window.BCap.LocalNotifications;
+let nperm="default";
+const getPerm=()=>NB()?nperm:("Notification" in window?Notification.permission:"denied");
+const permOf=r=>r&&r.display==="granted"?"granted":r&&r.display==="denied"?"denied":"default";
+async function refreshPerm(){if(NB()){try{nperm=permOf(await BCap.LocalNotifications.checkPermissions())}catch(e){}renderBell()}}
+async function askPerm(){if(NB()){try{nperm=permOf(await BCap.LocalNotifications.requestPermissions())}catch(e){nperm="denied"}return nperm}
+  let p=Notification.permission;try{if(p==="default")p=await Notification.requestPermission()}catch(e){}return p}
+const canNotify=()=>NB()?true:!APP&&"Notification" in window&&window.top===window&&(location.protocol==="https:"||location.hostname==="localhost");
 
 function reminders(){
   const td=today(),end=addDays(td,60),out=[];
@@ -1219,15 +1228,30 @@ function renderBell(){
   $("nlist").innerHTML=R.length?R.map(r=>{const n=daysTo(r.date);return`<div class="prow"><span class="ico">${T[r.type]}</span><span class="t"><b>${esc(r.title)}</b><small class="${n<0||(n<=1&&r.type!=="goal")?"late":""}">${r.now?"Bu ay":relDay(r.date)+" · "+shortDate(r.date)} · ${esc(r.body)}</small></span></div>`}).join("")
     :`<div class="empty"><b>Yaklaşan hatırlatma yok</b>Tekrarlayan ödeme, kart, kredi ya da vadeli borç ekleyince burada görünür.</div>`;
   const st=$("nstat"),ok=canNotify();
-  $("non").hidden=!ok;$("ntest").hidden=!(ok&&Notification.permission==="granted"&&nset.on);
-  if(!ok)st.textContent="Telefon bildirimleri, uygulama telefona kurulduğunda (ana ekrana eklendiğinde) çalışır. Burada takvime ekleme yolunu kullanın.";
-  else if(Notification.permission==="denied")st.textContent="Bildirim izni reddedilmiş. Telefon ayarlarından bu uygulamaya bildirim izni verin.";
-  else if(Notification.permission==="granted"&&nset.on){st.textContent="Bildirimler açık. Her hatırlatma "+(+nset.lead?nset.lead+" gün önce":"aynı gün")+" saat "+pad(nset.hour)+":00'da gelir."+(/iPhone|iPad/.test(navigator.userAgent)?" iPhone'da bildirimler uygulamayı açtığınızda gönderilir.":"");$("non").textContent="Bildirimleri kapat"}
+  $("non").hidden=!ok;$("ntest").hidden=!(ok&&getPerm()==="granted"&&nset.on);
+  if(!ok)st.textContent=APP==="desktop"?"Bilgisayar sürümünde bildirim yok; ödeme günlerini aşağıdan takvime ekleyin.":"Telefon bildirimleri, uygulama telefona kurulduğunda (ana ekrana eklendiğinde) çalışır. Burada takvime ekleme yolunu kullanın.";
+  else if(getPerm()==="denied")st.textContent="Bildirim izni reddedilmiş. Telefon ayarlarından bu uygulamaya bildirim izni verin.";
+  else if(getPerm()==="granted"&&nset.on){st.textContent="Bildirimler açık. Her hatırlatma "+(+nset.lead?nset.lead+" gün önce":"aynı gün")+" saat "+pad(nset.hour)+":00'da gelir."+(NB()?" Uygulama kapalıyken de gelir.":/iPhone|iPad/.test(navigator.userAgent)?" iPhone'da bildirimler uygulamayı açtığınızda gönderilir.":"");$("non").textContent="Bildirimleri kapat"}
   else{st.textContent="Bildirimler kapalı.";$("non").textContent="Bildirimleri aç"}
 }
 async function pushReminders(){
-  if(!canNotify()||Notification.permission!=="granted"||!nset.on)return;
+  if(!canNotify()||getPerm()!=="granted"||!nset.on)return;
   const R=reminders().map(r=>({key:r.key,title:r.title,body:r.body+" · "+(r.now?"bu ay":shortDate(r.date)),at:atOf(r),due:r.now?Date.now():new Date(r.date+"T23:59").getTime()}));
+  if(NB()){ // Android app: let the phone schedule them, so they arrive while the app is closed
+    const LN=BCap.LocalNotifications,now=Date.now(),J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+    const shown=J("butcem.shown","[]"),sched=J("butcem.sched","[]");
+    sched.forEach(x=>{if(x.at<=now&&!shown.includes(x.key))shown.push(x.key)}); // already delivered by the phone
+    const idOf=k=>{let h=7;for(const ch of k)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)%2000000000+1};
+    const list=[],nextSched=[];
+    for(const r of R){
+      if(r.at>now){list.push({id:idOf(r.key),title:r.title,body:r.body,schedule:{at:new Date(r.at),allowWhileIdle:true}});nextSched.push({key:r.key,at:r.at})}
+      else if(r.due>=now-864e5&&!shown.includes(r.key)){list.push({id:idOf(r.key),title:r.title,body:r.body,schedule:{at:new Date(now+3000)}});shown.push(r.key)}
+    }
+    try{const p=await LN.getPending();if(p&&p.notifications&&p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
+      if(list.length)await LN.schedule({notifications:list.slice(0,60)})}catch(e){}
+    try{localStorage.setItem("butcem.shown",JSON.stringify(shown.slice(-500)));localStorage.setItem("butcem.sched",JSON.stringify(nextSched))}catch(e){}
+    return;
+  }
   try{
     const reg=await navigator.serviceWorker?.getRegistration();
     if(reg&&reg.active&&window.caches){
@@ -1275,11 +1299,12 @@ $("n-lead").onchange=()=>{nset.lead=+$("n-lead").value;saveN();renderBell();queu
 $("n-hour").onchange=()=>{nset.hour=+$("n-hour").value;saveN();renderBell();queuePush()};
 $("ntypes").addEventListener("change",e=>{const i=e.target.closest("[data-nt]");if(!i)return;nset.types[i.dataset.nt]=i.checked;saveN();renderBell();queuePush()});
 $("non").onclick=async()=>{
-  if(nset.on&&Notification.permission==="granted"){nset.on=false;saveN();renderBell();toast("Bildirimler kapatıldı");return}
-  let p=Notification.permission;try{if(p==="default")p=await Notification.requestPermission()}catch(e){}
+  if(nset.on&&getPerm()==="granted"){nset.on=false;saveN();if(NB())try{const p=await BCap.LocalNotifications.getPending();if(p.notifications.length)await BCap.LocalNotifications.cancel({notifications:p.notifications.map(n=>({id:n.id}))})}catch(e){}renderBell();toast("Bildirimler kapatıldı");return}
+  const p=await askPerm();
   if(p==="granted"){nset.on=true;saveN();renderBell();await pushReminders();toast("Bildirimler açıldı")}else{renderBell();toast("Bildirim izni verilmedi")}
 };
-$("ntest").onclick=async()=>{try{const reg=await navigator.serviceWorker?.getRegistration();const o={body:"Hatırlatmalar bu şekilde görünecek.",icon:"icon-192.png",tag:"butcem-test"};reg?await reg.showNotification("Bütçem",o):new Notification("Bütçem",o);toast("Deneme bildirimi gönderildi")}catch(e){toast("Bildirim gösterilemedi")}};
+$("ntest").onclick=async()=>{if(NB()){try{await BCap.LocalNotifications.schedule({notifications:[{id:1,title:"Bütçem",body:"Hatırlatmalar bu şekilde görünecek.",schedule:{at:new Date(Date.now()+1500)}}]});toast("Deneme bildirimi gönderildi")}catch(e){toast("Bildirim gösterilemedi")}return}
+  try{const reg=await navigator.serviceWorker?.getRegistration();const o={body:"Hatırlatmalar bu şekilde görünecek.",icon:"icon-192.png",tag:"butcem-test"};reg?await reg.showNotification("Bütçem",o):new Notification("Bütçem",o);toast("Deneme bildirimi gönderildi")}catch(e){toast("Bildirim gösterilemedi")}};
 $("nics").onclick=async()=>{const{n,text}=icsText();if(!n){toast("Takvime eklenecek tarih yok");return}
   if(!dl){toast("Bu görünümde indirme yok");return}
   try{await dl.save({filename:"butcem-hatirlatmalar.ics",data:text});toast(n+" hatırlatma takvim dosyasına yazıldı")}catch(e){toast("İndirme yapılmadı")}};
@@ -1358,7 +1383,12 @@ render();
     for(const k of Object.keys(COL))lCol(k).onSnapshot(s=>{toDb();lists[k]=s.docs.map(x=>x.data()).filter(o=>o&&o.id);render()},err=>{});
   }catch(e){}
 })();
-(async()=>{try{let d=await window.claude?.use?.("downloads");
+if(APP)document.querySelectorAll(".getapp").forEach(e=>e.hidden=true);
+if(APP==="android"){document.querySelectorAll("a[target=_blank]").forEach(a=>a.removeAttribute("target"));refreshPerm()}
+(async()=>{try{let d=null;
+  if(APP==="android"&&window.BCap&&BCap.Filesystem&&BCap.Share)d={save:async({filename,data})=>{const r=await BCap.Filesystem.writeFile({path:filename,data,directory:"CACHE",encoding:"utf8"});await BCap.Share.share({title:filename,url:r.uri,dialogTitle:"Kaydet veya paylaş"})}};
+  if(APP==="desktop"&&window.Neutralino){try{Neutralino.init()}catch(e){}d={save:async({filename,data})=>{let p="";try{p=await Neutralino.os.getPath("downloads")}catch(e){}const f=await Neutralino.os.showSaveDialog("Kaydet",{defaultPath:(p?p+"/":"")+filename});if(!f)return;await Neutralino.filesystem.writeFile(f,data);toast("Kaydedildi: "+f.split(/[\\/]/).pop())}}}
+  if(!d)d=await window.claude?.use?.("downloads");
   if(!d&&window.top===window)d={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:({csv:"text/csv",ics:"text/calendar",json:"application/json"}[filename.split(".").pop()]||"text/html")+";charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
   if(d){dl=d;$("rdl").hidden=false;$("cdl").hidden=false}}catch(e){}})();
 }

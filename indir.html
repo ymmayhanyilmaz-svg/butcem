@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bütçem’i indir</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b8f5d0,#0f1f17);--card:light-dark(#fff,#16281e);--ink:light-dark(#0b0b0b,#eef7f1);--mute:light-dark(#4a5a50,#9fb5a7);--g:#1a8f55;--line:light-dark(#0b0b0b,#2d4a3a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 60px}
+h1{font:700 clamp(30px,7vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+h2{font:700 20px/1.2 "Space Grotesk",system-ui,sans-serif;margin:0 0 4px}
+.lead{margin:0 0 26px;color:var(--mute);max-width:60ch}
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.card.me{border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 30%,transparent)}
+.card p{margin:0;color:var(--mute);font-size:14px;grid-column:1}
+.card details{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.card summary{cursor:pointer;color:var(--ink);font-weight:600;margin-top:4px}
+.card ol{margin:6px 0 0;padding-left:20px}
+a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;white-space:nowrap;grid-column:2;grid-row:1/span 2}
+.card.me a.btn{background:var(--g);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--g);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.foot{margin-top:28px;font-size:14px;color:var(--mute)}
+.foot a{color:inherit}
+@media (max-width:480px){.card{grid-template-columns:1fr}a.btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Bütçem’i indir</h1>
+  <p class="lead">Kurulan sürüm internetsiz çalışır, üyelik istemez. Verileriniz yalnızca kendi cihazınızda saklanır.</p>
+  <div class="grid">
+    <div class="card" data-os="win">
+      <h2>Windows</h2>
+      <p>Windows 10 ve 11 · tek dosya, kurulum gerekmez</p>
+      <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Windows.exe">İndir (.exe)</a>
+      <details><summary>Nasıl açılır?</summary><ol>
+        <li>İndirilen <b>Butcem-Windows.exe</b> dosyasını çift tıklayın.</li>
+        <li>“Windows bilgisayarınızı korudu” uyarısı çıkarsa <b>Ek bilgi → Yine de çalıştır</b> deyin. Uygulama imzalı olmadığı için bu uyarı çıkar.</li>
+        <li>Dosyayı Masaüstü’ne ya da Belgeler’e taşıyıp oradan açabilirsiniz.</li>
+      </ol></details>
+    </div>
+    <div class="card" data-os="android">
+      <h2>Android</h2>
+      <p>Android 7 ve üstü · ödeme hatırlatmaları bildirim olarak gelir</p>
+      <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Android.apk">İndir (.apk)</a>
+      <details><summary>Nasıl kurulur?</summary><ol>
+        <li>İndirilen <b>Butcem-Android.apk</b> dosyasına dokunun.</li>
+        <li>“Bilinmeyen uygulamalar” izni sorulursa tarayıcıya (ya da WhatsApp’a) izin verin ve <b>Yükle</b>’ye dokunun.</li>
+        <li>Play Protect uyarısı çıkarsa <b>Yine de yükle</b> deyin. Uygulama Play Store’da olmadığı için bu uyarı çıkar.</li>
+      </ol></details>
+    </div>
+    <div class="card" data-os="mac">
+      <h2>Mac</h2>
+      <p>Intel ve Apple çipli Mac’ler</p>
+      <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Mac.zip">İndir (.zip)</a>
+      <details><summary>Nasıl açılır?</summary><ol>
+        <li>Zip dosyasını açın, <b>Bütçem</b> uygulamasını Uygulamalar klasörüne sürükleyin.</li>
+        <li>İlk açılışta uygulamaya <b>sağ tıklayıp Aç</b> deyin; uyarıda yine <b>Aç</b>’a basın.</li>
+        <li>Açılmazsa: Sistem Ayarları → Gizlilik ve Güvenlik → en altta <b>Yine de Aç</b>.</li>
+      </ol></details>
+    </div>
+    <div class="card" data-os="ios">
+      <h2>iPhone ve iPad</h2>
+      <p>Apple, App Store dışından uygulama kurulmasına izin vermiyor. Safari’de açıp <b>Paylaş → Ana Ekrana Ekle</b> deyin; uygulama gibi çalışır.</p>
+      <a class="btn" href="./">Safari’de aç</a>
+    </div>
+    <div class="card" data-os="linux">
+      <h2>Linux</h2>
+      <p>64 bit · WebKitGTK (libwebkit2gtk-4.1) gerekir</p>
+      <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Linux.tar.gz">İndir (.tar.gz)</a>
+    </div>
+  </div>
+  <p class="foot">Kurmadan kullanmak için <a href="./">tarayıcıda açın</a>. Bir cihazdaki verileri diğerine taşımak için uygulamada <b>Plan → Verileriniz → Yedeği indir</b>, yeni cihazda <b>Yedek yükle</b>.</p>
+</main>
+<script>
+const u=navigator.userAgent,os=/android/i.test(u)?"android":/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1)?"ios":/windows/i.test(u)?"win":/macintosh/i.test(u)?"mac":/linux/i.test(u)?"linux":"";
+const c=document.querySelector('[data-os="'+os+'"]');
+if(c){c.classList.add("me");c.querySelector("h2").insertAdjacentHTML("beforeend",'<span class="tag">Sizin cihazınız</span>');c.parentNode.prepend(c)}
+</script>
+</body>
+</html>
