@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
       - name: Web dosyalarını hazırla
         working-directory: android-app
@@ -61,7 +61,7 @@ jobs:
           mkdir out
           cp $D/Butcem-win_x64.exe out/Butcem-Windows.exe
           # Mac .app paketi
-          A="pkg/Bütçem.app/Contents"
+          A="pkg/Butcem.app/Contents"
           mkdir -p "$A/MacOS" "$A/Resources"
           cp $D/Butcem-mac_universal "$A/MacOS/Butcem"
           chmod +x "$A/MacOS/Butcem"
@@ -84,7 +84,7 @@ jobs:
           sed -i 's/^          //' "$A/Info.plist"
           python3 -m pip install --quiet pillow
           python3 -c "from PIL import Image; Image.open('icon-512.png').save('$A/Resources/icon.icns')"
-          (cd pkg && zip -qry ../out/Butcem-Mac.zip "Bütçem.app")
+          (cd pkg && zip -qry ../out/Butcem-Mac.zip Butcem.app)
           # Linux
           mkdir -p lin/Butcem && cp $D/Butcem-linux_x64 lin/Butcem/Butcem && chmod +x lin/Butcem/Butcem
           tar -czf out/Butcem-Linux.tar.gz -C lin Butcem

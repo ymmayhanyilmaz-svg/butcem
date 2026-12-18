@@ -3,3 +3,4 @@ dist/
 .tmp/
 resources/
 node_modules/
+neutralinojs.log
