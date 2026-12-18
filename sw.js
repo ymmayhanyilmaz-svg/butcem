@@ -46,7 +46,7 @@ async function check() {
   for (const r of list) {
     if (r.at <= now && (r.due || r.at) >= now - 864e5 && !shown.has(r.key)) {
       try {
-        await self.registration.showNotification(r.title, { body: r.body, tag: r.key, icon: "icon-192.png", badge: "icon-192.png", data: { url: "./#ozet" } });
+        await self.registration.showNotification(r.title, { body: r.body, tag: r.key, icon: "icon-192.png", badge: "icon-192.png", data: { url: "./#/ozet" } });
         shown.add(r.key);
       } catch (err) { /* izin yoksa sonra yeniden denenir */ }
     }

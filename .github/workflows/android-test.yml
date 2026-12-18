@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
     paths: [".github/workflows/android-test.yml"]
+  workflow_run:
+    workflows: ["Uygulamaları derle"]
+    types: [completed]
 
 permissions:
   contents: write

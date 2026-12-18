@@ -777,7 +777,7 @@ function render(){
 }
 function empty(t,s,demo){return `<div class="empty"><b>${t}</b>${s}${demo&&!txs.length?`<div style="margin-top:14px"><button class="btn ghost" data-demo>Örnek verilerle dene</button></div>`:""}</div>`}
 
-function show(t){t=ALIAS[t]||t;const was=tab;tab=t;if(t==="rapor"&&was!=="rapor")setTimeout(renderReport);SECS.forEach(s=>$(s).hidden=!(GROUP[t]||[t]).includes(s));document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(location.hash.slice(1)!==t)history.replaceState(null,"","#"+t)}
+function show(t){t=ALIAS[t]||t;const was=tab;tab=t;if(t==="rapor"&&was!=="rapor")setTimeout(renderReport);SECS.forEach(s=>$(s).hidden=!(GROUP[t]||[t]).includes(s));document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(location.hash!=="#/"+t)history.replaceState(null,"","#/"+t)}
 function shift(n){const [y,m]=cur.split("-").map(Number);const d=new Date(y,m-1+n,1);cur=d.getFullYear()+"-"+pad(d.getMonth()+1);render()}
 
 // ---- sheets ----
@@ -814,7 +814,7 @@ async function safe(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){toast("Kayded
 
 // ---- events ----
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(ALIAS[h]||h))show(h)});
+addEventListener("hashchange",()=>{const h=location.hash.replace(/^#\/?/,"");if(TABS.includes(ALIAS[h]||h))show(h)});
 $("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);
 $("addBtn").onclick=()=>open();$("close").onclick=close;
 $("addRec").onclick=()=>openRec();$("addGoal").onclick=()=>openGoal();
@@ -1506,7 +1506,7 @@ for(const p of ["f","r"]){
 
 // ---- boot ----
 loadLocal();
-const h0=location.hash.slice(1);show(TABS.includes(ALIAS[h0]||h0)?h0:"ozet");
+const h0=location.hash.replace(/^#\/?/,"");show(TABS.includes(ALIAS[h0]||h0)?h0:"ozet");
 render();
 (async()=>{
   try{

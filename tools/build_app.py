@@ -25,6 +25,25 @@ if variant == "android":
     head += '<script src="cap.js"></script>\n'
 s = s.replace("</head>", head + "</head>", 1)
 
+# Eski Android WebView'ları (Chrome 61+) için uyumluluk:
+# 1) CSS light-dark() -> açık renk + koyu tema için @media bloğu
+dark = []
+def _ld(m):
+    dark.append(f"--{m.group(1)}:{m.group(3).strip()}")
+    return f"--{m.group(1)}:{m.group(2).strip()}"
+s = re.sub(r"--([\w-]+):light-dark\(([^,()]+),([^()]+)\)", _ld, s)
+assert "light-dark(" not in s, "light-dark kaldı"
+s = s.replace("</style>", "@media (prefers-color-scheme:dark){:root{" + ";".join(dark) + "}}\n</style>", 1)
+# 2) Ana betiği eski JavaScript sözdizimine çevir (?. ?? vb.)
+import subprocess
+i = s.index("<script>\n{")
+j = s.index("</script>", i)
+code = s[i + len("<script>"):j]
+r = subprocess.run(["npx", "-y", "esbuild@0.24.0", "--loader=js", "--target=chrome61,safari12"], input=code.encode(), capture_output=True, cwd=root)
+if r.returncode:
+    sys.exit(r.stderr.decode())
+s = s[:i] + "<script>\n" + r.stdout.decode() + s[j:]
+
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(s)
 shutil.copy(os.path.join(root, "fonts.css"), out)

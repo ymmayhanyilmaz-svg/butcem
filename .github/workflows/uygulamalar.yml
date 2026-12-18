@@ -23,7 +23,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           python3 ../tools/build_app.py android www
-          npx esbuild cap-entry.js --bundle --minify --format=iife --outfile=www/cap.js
+          npx esbuild cap-entry.js --bundle --minify --format=iife --target=chrome61 --outfile=www/cap.js
           npx cap add android
           mkdir -p assets
           cp ../icon-512.png assets/icon.png
