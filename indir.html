@@ -25,6 +25,16 @@ a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration
 .card.me a.btn{background:var(--g);color:#fff}
 .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--g);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .grp{font:700 24px "Space Grotesk",system-ui,sans-serif;margin:30px 0 2px}.sub{margin:0 0 12px;color:var(--mute);font-size:15px}
+.shots{display:grid;gap:10px;margin:0 0 14px}
+.shots a{display:block;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:#fff;line-height:0}
+.shots img{width:100%;height:auto;display:block}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.shots figure{margin:0}
+.shots.mob{grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.shots.mob figure{scroll-snap-align:start}
+.shots.desk{grid-template-columns:1fr 1fr}
+.shots.desk figure:first-child{grid-column:1/-1}
+@media (max-width:480px){.shots.mob{grid-template-columns:repeat(4,62%)}.shots.desk{grid-template-columns:1fr}}
 .foot{margin-top:28px;font-size:14px;color:var(--mute)}
 .foot a{color:inherit}
 @media (max-width:480px){.card{grid-template-columns:1fr}a.btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
@@ -34,8 +44,15 @@ a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration
 <main>
   <h1>Bütçem’i indir</h1>
   <p class="lead">İki ayrı program var: biri cep telefonu, biri bilgisayar için. Kurulan sürüm internetsiz çalışır, üyelik istemez. Verileriniz yalnızca kendi cihazınızda saklanır.</p>
+  <section id="g-mob">
   <h3 class="grp">Cep telefonu programı</h3>
   <p class="sub">Telefona göre tasarlandı: alttan sekmeler, tek elle kullanım, ödeme hatırlatma bildirimleri.</p>
+  <div class="shots mob">
+    <figure><a href="ekran/telefon-ozet.webp" target="_blank"><img src="ekran/telefon-ozet.webp" alt="Özet" width="600" height="1221" loading="lazy"></a><figcaption>Özet</figcaption></figure>
+    <figure><a href="ekran/telefon-islemler.webp" target="_blank"><img src="ekran/telefon-islemler.webp" alt="İşlemler" width="600" height="1221" loading="lazy"></a><figcaption>İşlemler</figcaption></figure>
+    <figure><a href="ekran/telefon-rapor.webp" target="_blank"><img src="ekran/telefon-rapor.webp" alt="Rapor" width="600" height="1221" loading="lazy"></a><figcaption>Rapor</figcaption></figure>
+    <figure><a href="ekran/telefon-yeni-islem.webp" target="_blank"><img src="ekran/telefon-yeni-islem.webp" alt="Yeni işlem" width="600" height="1221" loading="lazy"></a><figcaption>Yeni işlem</figcaption></figure>
+  </div>
   <div class="grid" id="mob">
     <div class="card" data-os="android">
       <h2>Android</h2>
@@ -53,8 +70,15 @@ a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration
       <a class="btn" href="./">Safari’de aç</a>
     </div>
   </div>
+  </section>
+  <section id="g-desk">
   <h3 class="grp">Masaüstü programı</h3>
   <p class="sub">Büyük ekrana göre tasarlandı: soldan menü, geniş tablolar ve grafikler, klavye kısayolları (N yeni işlem, ←/→ ay, 1–5 sekmeler).</p>
+  <div class="shots desk">
+    <figure><a href="ekran/masaustu-ozet.webp" target="_blank"><img src="ekran/masaustu-ozet.webp" alt="Özet: soldan menü, üstte bakiye" width="1600" height="1075" loading="lazy"></a><figcaption>Özet: soldan menü, üstte bakiye</figcaption></figure>
+    <figure><a href="ekran/masaustu-rapor.webp" target="_blank"><img src="ekran/masaustu-rapor.webp" alt="Rapor ve grafikler" width="1600" height="1075" loading="lazy"></a><figcaption>Rapor ve grafikler</figcaption></figure>
+    <figure><a href="ekran/masaustu-yeni-islem.webp" target="_blank"><img src="ekran/masaustu-yeni-islem.webp" alt="Yeni işlem penceresi (N tuşu)" width="1600" height="1075" loading="lazy"></a><figcaption>Yeni işlem penceresi (N tuşu)</figcaption></figure>
+  </div>
   <div class="grid" id="desk">
     <div class="card" data-os="win">
       <h2>Windows</h2>
@@ -82,12 +106,13 @@ a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration
       <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Linux.tar.gz">İndir (.tar.gz)</a>
     </div>
   </div>
+  </section>
   <p class="foot">Kurmadan kullanmak için <a href="./">tarayıcıda açın</a>. Bir cihazdaki verileri diğerine taşımak için uygulamada <b>Plan → Verileriniz → Yedeği indir</b>, yeni cihazda <b>Yedek yükle</b>.</p>
 </main>
 <script>
 const u=navigator.userAgent,os=/android/i.test(u)?"android":/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1)?"ios":/windows/i.test(u)?"win":/macintosh/i.test(u)?"mac":/linux/i.test(u)?"linux":"";
 const c=document.querySelector('[data-os="'+os+'"]');
-if(c){c.classList.add("me");c.querySelector("h2").insertAdjacentHTML("beforeend",'<span class="tag">Sizin cihazınız</span>');c.parentNode.prepend(c);if(c.parentNode.id==="desk"){const d=document.getElementById("desk"),m=document.getElementById("mob").previousElementSibling.previousElementSibling;m.before(d.previousElementSibling.previousElementSibling,d.previousElementSibling,d)}}
+if(c){c.classList.add("me");c.querySelector("h2").insertAdjacentHTML("beforeend",'<span class="tag">Sizin cihazınız</span>');c.parentNode.prepend(c);if(c.parentNode.id==="desk")document.getElementById("g-mob").before(document.getElementById("g-desk"))}
 </script>
 </body>
 </html>
