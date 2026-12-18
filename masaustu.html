@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bütçem masaüstü programını indir</title>
+<meta name="description" content="Bütçem masaüstü programı: Windows, Mac ve Linux için ücretsiz, internetsiz çalışan bütçe takibi.">
+<meta property="og:title" content="Bütçem — masaüstü programı">
+<meta property="og:description" content="Gelir, gider, kredi, kart ve birikim takibi. Windows, Mac ve Linux için ücretsiz indir.">
+<meta property="og:image" content="https://ymmayhanyilmaz-svg.github.io/butcem/ekran/masaustu-ozet.webp">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--mint:#b8f5d0;--g:#1a8f55;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#4f5b54,#a3b3a9);--line:light-dark(#0b0b0b,#2b3a31);--card:light-dark(#f4f6f5,#141a16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.hero{background:var(--mint);color:#0b0b0b;padding:22px 0 0;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",system-ui,sans-serif;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.nav a.alt{font-weight:600;font-size:15px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:56px 0 40px;max-width:760px}
+.kicker{display:inline-block;justify-self:start;background:#0b0b0b;color:var(--mint);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+h1{font:700 clamp(40px,7vw,72px)/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+.lead{font-size:clamp(17px,2vw,20px);margin:0;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+a.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;padding:0 22px;height:56px;font-size:17px;border:2px solid #0b0b0b}
+a.btn.primary{background:#0b0b0b;color:var(--mint)}
+a.btn.sec{background:transparent;color:#0b0b0b;height:48px;font-size:15px;padding:0 16px}
+a.btn svg{width:22px;height:22px;flex:none}
+.meta{font-size:14px;opacity:.8}
+.shot{position:relative;margin-top:8px}
+.win{background:#fff;border:2px solid #0b0b0b;border-bottom:0;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(11,11,11,.12)}
+.win .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;background:#eef1ef;border-bottom:1px solid #d6dbd8;font:600 13px Inter,sans-serif;color:#444}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#d0d5d2;display:block}
+.win .bar span{margin-left:8px}
+.win img{display:block;width:100%;height:auto}
+section{padding:72px 0}
+h2{font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 32px;max-width:60ch}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.feat{background:var(--card);border-radius:18px;padding:22px}
+.feat b{display:block;font:700 19px "Space Grotesk",sans-serif;margin-bottom:6px}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--mint);color:#0b0b0b;display:grid;place-items:center;margin-bottom:14px}
+.feat .ic svg{width:22px;height:22px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gal figure{margin:0}
+.gal a{display:block;border:2px solid var(--line);border-radius:14px;overflow:hidden;line-height:0}
+.gal img{width:100%;height:auto}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.keys{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px}
+kbd{display:inline-block;min-width:28px;text-align:center;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:1px 7px;font:600 14px Inter,sans-serif;margin-right:6px;background:var(--bg)}
+.dl{background:var(--card)}
+.oss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.os{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.os.me{border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 25%,transparent)}
+.os h3{font:700 22px "Space Grotesk",sans-serif;margin:0;display:flex;align-items:center;gap:10px}
+.os .tag{font:700 12px Inter,sans-serif;background:var(--g);color:#fff;border-radius:999px;padding:2px 9px}
+.os p{margin:0;color:var(--mute);font-size:14px}
+.os ol{margin:0;padding-left:20px;font-size:15px;display:grid;gap:4px}
+.os a.btn{align-self:flex-start;margin-top:auto;background:var(--ink);color:var(--bg);border-color:var(--ink);height:48px;font-size:16px}
+.os.me a.btn{background:var(--g);border-color:var(--g);color:#fff}
+.note{margin-top:22px;font-size:14px;color:var(--mute)}
+footer{padding:36px 0 50px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:700px){.gal{grid-template-columns:1fr}section{padding:52px 0}.intro{padding-top:40px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav"><a class="brand" href="./"><img src="icon-192.png" alt="">Bütçem</a><a class="alt" href="indir.html">Telefon sürümü →</a></nav>
+    <div class="intro">
+      <span class="kicker">Masaüstü programı</span>
+      <h1>Bütçeniz büyük ekranda.</h1>
+      <p class="lead">Gelir, gider, kredi kartı, kredi ve birikimlerinizi tek pencerede takip edin. Ücretsiz, üyelik yok, internetsiz çalışır; verileriniz yalnızca bilgisayarınızda kalır.</p>
+      <div class="cta">
+        <a class="btn primary" id="main" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Windows.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span id="mainTxt">Windows için indir</span></a>
+        <a class="btn sec" href="#indir">Diğer sistemler</a>
+      </div>
+      <div class="meta" id="mainMeta">Windows 10 ve 11 · tek dosya, 3 MB · kurulum gerekmez</div>
+    </div>
+    <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Bütçem</span></div><img src="ekran/masaustu-ozet.webp" width="1600" height="1075" alt="Bütçem masaüstü programı: soldaki menü, bakiye, gelir, gider ve bekleyen ödemeler"></div></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Neler yapabilirsiniz?</h2>
+    <p class="sub">Telefon sürümündeki her şey, bilgisayar ekranına göre yeniden düzenlendi.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><b>Raporlar ve grafikler</b><p>Harcama dağılımı, aylık gelir-gider, harcama hızı ve günlere göre harcama.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><b>Kart ve kredi takibi</b><p>Kredi kartı ekstreleri, kredi taksitleri ve ödeme planı, kişisel borç ve alacaklar.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Tekrarlayan ödemeler</b><p>Kira, fatura, abonelik; ödeme günü gelince tek tıkla kaydedin, takvime ekleyin.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><b>Şifre koruması</b><p>Program açılırken PIN ya da şifre sorulsun; bilgisayarı kullanan başkası bütçenizi görmesin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Klavyeyle hızlı</h2>
+    <p class="sub">Fareye uzanmadan işlem ekleyin, aylar ve sekmeler arasında geçin.</p>
+    <div class="gal">
+      <figure><a href="ekran/masaustu-rapor.webp" target="_blank"><img src="ekran/masaustu-rapor.webp" width="1600" height="1075" loading="lazy" alt="Rapor ekranı: harcama dağılımı ve aylık gelir-harcama grafikleri"></a><figcaption>Rapor: harcamalarınız nereye gidiyor?</figcaption></figure>
+      <figure><a href="ekran/masaustu-yeni-islem.webp" target="_blank"><img src="ekran/masaustu-yeni-islem.webp" width="1600" height="1075" loading="lazy" alt="Yeni işlem penceresi"></a><figcaption>N tuşuna basın, yeni işlem penceresi açılsın.</figcaption></figure>
+    </div>
+    <div class="keys"><span><kbd>N</kbd>yeni işlem</span><span><kbd>←</kbd><kbd>→</kbd>önceki / sonraki ay</span><span><kbd>1</kbd>–<kbd>5</kbd>sekmeler</span><span><kbd>/</kbd>işlemlerde ara</span><span><kbd>L</kbd>kilitle</span><span><kbd>Esc</kbd>pencereyi kapat</span></div>
+  </div>
+</section>
+
+<section class="dl" id="indir">
+  <div class="wrap">
+    <h2>İndir</h2>
+    <p class="sub">Programlar ücretsizdir. İmzalı olmadıkları için ilk açılışta bir kez güvenlik uyarısı çıkar; aşağıdaki adımlarla geçebilirsiniz.</p>
+    <div class="oss">
+      <div class="os" data-os="win">
+        <h3>Windows</h3>
+        <p>Windows 10 ve 11 · 3 MB · kurulum gerekmez</p>
+        <ol><li>İndirilen <b>Butcem-Windows.exe</b> dosyasını çift tıklayın.</li><li>“Windows bilgisayarınızı korudu” çıkarsa <b>Ek bilgi → Yine de çalıştır</b>.</li><li>Dosyayı Masaüstü’ne taşıyıp oradan açabilirsiniz.</li></ol>
+        <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Windows.exe">Windows için indir</a>
+      </div>
+      <div class="os" data-os="mac">
+        <h3>Mac</h3>
+        <p>Intel ve Apple çipli Mac’ler · 2 MB</p>
+        <ol><li>Zip dosyasını açın, <b>Butcem</b> uygulamasını Uygulamalar klasörüne sürükleyin.</li><li>İlk açılışta uygulamaya <b>sağ tıklayıp Aç</b> deyin.</li><li>Açılmazsa: Sistem Ayarları → Gizlilik ve Güvenlik → <b>Yine de Aç</b>.</li></ol>
+        <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Mac.zip">Mac için indir</a>
+      </div>
+      <div class="os" data-os="linux">
+        <h3>Linux</h3>
+        <p>64 bit · WebKitGTK (libwebkit2gtk-4.1) gerekir</p>
+        <ol><li>Arşivi açın.</li><li><b>Butcem</b> dosyasını çalıştırın.</li></ol>
+        <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Linux.tar.gz">Linux için indir</a>
+      </div>
+    </div>
+    <p class="note">Başka bir cihazdaki verilerinizi taşımak için: eski cihazda <b>Plan → Verileriniz → Yedeği indir</b>, masaüstü programında <b>Yedek yükle</b>.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Bütçem · ücretsiz bütçe takibi</span><span><a href="indir.html">Telefon sürümü</a> · <a href="./">Tarayıcıda kullan</a></span></div></footer>
+
+<script>
+const u=navigator.userAgent,os=/android|iphone|ipad|ipod/i.test(u)?"":/windows/i.test(u)?"win":/macintosh/i.test(u)?"mac":/linux/i.test(u)?"linux":"";
+const M={win:["Windows için indir","Windows 10 ve 11 · tek dosya, 3 MB · kurulum gerekmez"],mac:["Mac için indir","Intel ve Apple çipli Mac’ler · ücretsiz"],linux:["Linux için indir","64 bit · WebKitGTK gerekir"]};
+const card=document.querySelector('[data-os="'+os+'"]');
+if(card){card.classList.add("me");card.querySelector("h3").insertAdjacentHTML("beforeend",'<span class="tag">Sizin bilgisayarınız</span>');card.parentNode.prepend(card);
+  document.getElementById("main").href=card.querySelector("a.btn").href;document.getElementById("mainTxt").textContent=M[os][0];document.getElementById("mainMeta").textContent=M[os][1]}
+else if(/android|iphone|ipad|ipod/i.test(u)){document.getElementById("mainMeta").innerHTML='Bu sayfa bilgisayar içindir. Telefon için <a href="indir.html"><b>telefon sürümüne</b></a> gidin.'}
+</script>
+</body>
+</html>
