@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bütçem</title>
-<meta name="claude:search" content="Bütçem is a mobile-style personal budget app in Turkish. You add income and expenses with category, date and note, see the month's balance, a category breakdown and a six-month chart, track recurring payments such as rent, bills and salary with monthly reminders, set savings goals with progress bars, track bank loans with payment schedules and personal debts, track credit cards with statement, due date and installments, track foreign currency and gold holdings with manual rates, view reports with a category donut, monthly trend, spending pace and weekday charts that can be copied, downloaded or shared to WhatsApp, back up or restore data between phones, delete everything to start over, and get payment reminders as phone notifications or calendar alarms, and set monthly spending limits per category. It looks like a phone finance app with a mint balance panel and a bottom tab bar; also known as an expense tracker or money manager.">
+<meta name="claude:search" content="Bütçem is a mobile-style personal budget app in Turkish. You add income and expenses with category, date and note, see the month's balance, a category breakdown and a six-month chart, track recurring payments such as rent, bills and salary with monthly reminders, set savings goals with progress bars, track bank loans with payment schedules and personal debts, track credit cards with statement, due date and installments, track foreign currency and gold holdings with manual rates, view reports with a category donut, monthly trend, spending pace and weekday charts that can be copied, downloaded or shared to WhatsApp, back up or restore data between phones, add your own income and expense categories, delete everything to start over, and get payment reminders as phone notifications or calendar alarms, and set monthly spending limits per category. It looks like a phone finance app with a mint balance panel and a bottom tab bar; also known as an expense tracker or money manager.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -211,6 +211,15 @@ table.plan tr.pd td{color:var(--mute);text-decoration:line-through}
 .drow.off{opacity:.55}.drow .t{flex:1 1 180px}.drow .t b{display:block;font-weight:600}.drow .t small{color:var(--mute);font-size:13px}.drow .late{color:var(--red)}
 .dbtn{display:flex;gap:8px}
 .brandrow{display:flex;align-items:center;gap:12px}
+.newcat{display:flex;gap:8px;flex-wrap:wrap}.newcat[hidden]{display:none}
+.newcat input,.catadd input,.catadd select{height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink);flex:1 1 160px}
+.newcat .btn,.catadd .btn{height:48px}
+.catadd{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}.catadd select{flex:0 1 120px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip2{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--card);font-size:15px}
+.chip2.mine{background:var(--field);color:var(--fieldInk);border:1px solid var(--line);padding-right:4px}
+.chip2 button{border:0;background:none;color:inherit;width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1}
+.catcol h3{margin:0;font:700 17px "Space Grotesk",sans-serif}
 input[type=checkbox]{accent-color:#1a8f55}
 .bell{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:transparent;display:grid;place-items:center;padding:0}
 .bell svg{width:20px;height:20px}
@@ -297,6 +306,17 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
     <p class="note" style="margin-top:-6px">Her kategori için aylık harcama sınırı girin; özet ekranında ilerleme gösterilir. Boş bırakılan kategorinin limiti yoktur.</p>
     <div id="budgets"></div>
   </section>
+  <section id="kategoriler" hidden>
+    <hr>
+    <h2>Kategoriler</h2>
+    <p class="note" style="margin-top:-6px">Kendi kategorilerinizi ekleyin; işlem eklerken listede çıkar, bütçe limiti de koyabilirsiniz.</p>
+    <div class="catadd">
+      <select id="kc-type" aria-label="Tür"><option value="gider">Gider</option><option value="gelir">Gelir</option></select>
+      <input id="kc-name" placeholder="Örn. Evcil hayvan" maxlength="24" aria-label="Kategori adı">
+      <button class="btn" id="kc-add" type="button">Ekle</button>
+    </div>
+    <div class="grid" style="gap:20px" id="catgrid"></div>
+  </section>
   <section id="veri" hidden>
     <hr>
     <h2>Verileriniz</h2>
@@ -355,6 +375,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
       <label>Tutar (₺)<input id="r-amt" inputmode="decimal" placeholder="0,00" required></label>
       <label>Kategori<select id="r-cat"></select></label>
     </div>
+    <div class="newcat" id="r-newrow" hidden><input id="r-newcat" placeholder="Yeni kategori adı" maxlength="24" aria-label="Yeni kategori adı"><button class="btn" type="button" data-newok="r">Ekle</button><button class="btn ghost" type="button" data-newno="r">Vazgeç</button></div>
     <div class="two">
       <label>Sıklık<select id="r-freq"><option value="1">Her ay</option><option value="3">3 ayda bir</option><option value="6">6 ayda bir</option><option value="12">Yılda bir</option></select></label>
       <label>Ayın günü<input id="r-day" type="number" min="1" max="31" value="1" required></label>
@@ -404,6 +425,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
       <label>Kategori<select id="f-cat"></select></label>
       <label>Tarih<input id="f-date" type="date" required></label>
     </div>
+    <div class="newcat" id="f-newrow" hidden><input id="f-newcat" placeholder="Yeni kategori adı" maxlength="24" aria-label="Yeni kategori adı"><button class="btn" type="button" data-newok="f">Ekle</button><button class="btn ghost" type="button" data-newno="f">Vazgeç</button></div>
     <label>Not<input id="f-note" placeholder="Örn. haftalık market" maxlength="80"></label>
     <div class="acts"><button class="btn danger" type="button" id="del" hidden>Sil</button><button class="btn" type="submit">Kaydet</button></div>
   </form>
@@ -529,10 +551,12 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 
 <script>
 {
-const CATS={gider:["Market","Kira","Faturalar","Ulaşım","Yeme-içme","Sağlık","Eğlence","Giyim","Eğitim","Abonelik","Kredi","Birikim","Diğer"],gelir:["Maaş","Ek gelir","Yatırım","Birikim","Diğer"]};
+const BASE={gider:["Market","Kira","Faturalar","Ulaşım","Yeme-içme","Sağlık","Eğlence","Giyim","Eğitim","Abonelik","Kredi","Birikim","Diğer"],gelir:["Maaş","Ek gelir","Yatırım","Birikim","Diğer"]};
+const catList=t=>[...BASE[t].filter(c=>c!=="Diğer"),...lists.cats.filter(c=>c.type===t).map(c=>c.name),"Diğer"];
+const CATS={get gider(){return catList("gider")},get gelir(){return catList("gelir")}};
 const MONTHS=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const FREQ={1:"Her ay",3:"3 ayda bir",6:"6 ayda bir",12:"Yılda bir"};
-const TABS=["ozet","islemler","rapor","plan","hesap"],SECS=["ozet","islemler","rapor","hedefler","butce","veri","hesap"],GROUP={plan:["hedefler","butce","veri"]},ALIAS={hedefler:"plan",butce:"plan"};
+const TABS=["ozet","islemler","rapor","plan","hesap"],SECS=["ozet","islemler","rapor","hedefler","butce","kategoriler","veri","hesap"],GROUP={plan:["hedefler","butce","kategoriler","veri"]},ALIAS={hedefler:"plan",butce:"plan"};
 const LS="butcem.v1";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -546,7 +570,7 @@ const dim=k=>{const[y,m]=k.split("-").map(Number);return new Date(y,m,0).getDate
 const longDate=s=>new Date(s+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 const money=n=>String(n).replace(".",",");
 
-let wipeSnap=null,txs=[],budgets={},lists={rec:[],goals:[],cards:[],pays:[],rates:[],fx:[],loans:[],debts:[]},mode="local",db=null,uidUser=null,lastDel=null,toastT;
+let wipeSnap=null,txs=[],budgets={},lists={rec:[],goals:[],cards:[],pays:[],rates:[],fx:[],loans:[],debts:[],cats:[]},mode="local",db=null,uidUser=null,lastDel=null,toastT;
 const now=new Date();
 let cur=now.getFullYear()+"-"+pad(now.getMonth()+1);
 let tab="ozet",ftype="gider",rtype="gider",ctake=false,editing=null,redit=null,gedit=null,cgoal=null;
@@ -556,7 +580,7 @@ function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||"{}");txs=
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({txs,budgets,...lists}))}catch(e){}}
 const txCol=()=>db.collection("data/users/"+uidUser);
 const bCol=()=>db.collection("data/users/"+uidUser+"/lists/budgets");
-const COL={rec:"recurring",goals:"goals",cards:"cards",pays:"cardpayments",rates:"rates",fx:"holdings",loans:"loans",debts:"debts"};
+const COL={rec:"recurring",goals:"goals",cards:"cards",pays:"cardpayments",rates:"rates",fx:"holdings",loans:"loans",debts:"debts",cats:"categories"};
 const lCol=k=>db.collection("data/users/"+uidUser+"/lists/"+COL[k]);
 async function putTx(t){
   if(mode==="db"){await txCol().doc(t.id).set(t)}else{const i=txs.findIndex(x=>x.id===t.id);i<0?txs.push(t):txs[i]=t;saveLocal();render()}
@@ -652,7 +676,7 @@ function render(){
     :`<div class="empty" style="grid-column:1/-1"><b>Henüz hedef yok</b>Tatil, acil durum fonu ya da yeni bir telefon için hedef koyun; ne kadar biriktirdiğinizi ve ayda ne ayırmanız gerektiğini görün.</div>`;
 
   // budgets
-  renderAccounts();renderDebts();renderBell();queuePush();
+  renderAccounts();renderDebts();renderBell();queuePush();renderCats();
   if(tab==="rapor")renderReport();
   $("budgets").innerHTML=CATS.gider.map(c=>`<div class="brow"><div>${esc(c)}<br><small>Bu ay: ${fmt(by[c]||0)}</small></div><input inputmode="decimal" data-cat="${esc(c)}" id="b-${esc(c)}" placeholder="Limit yok" value="${budgets[c]?budgets[c]:""}" aria-label="${esc(c)} limiti"></div>`).join("");
 }
@@ -663,14 +687,14 @@ function shift(n){const [y,m]=cur.split("-").map(Number);const d=new Date(y,m-1+
 
 // ---- sheets ----
 const press=(a,b,on)=>{$(a).setAttribute("aria-pressed",on);$(b).setAttribute("aria-pressed",!on)};
-const opts=(sel,t)=>{const v=$(sel).value;$(sel).innerHTML=CATS[t].map(c=>`<option>${c}</option>`).join("");if(CATS[t].includes(v))$(sel).value=v};
+const opts=(sel,t,keep)=>{const L=CATS[t],v=keep||(L.includes($(sel).value)?$(sel).value:L[0]),extra=keep&&!L.includes(keep);$(sel).innerHTML=L.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")+(extra?`<option value="${esc(keep)}">${esc(keep)}</option>`:"")+`<option value="__new">+ Yeni kategori…</option>`;$(sel).value=v;$(sel).dataset.prev=$(sel).value;const r=$(sel.replace("cat","newrow"));if(r)r.hidden=true};
 function setType(t){ftype=t;press("t-gider","t-gelir",t==="gider");opts("f-cat",t);if($("f-card").options.length)updForm()}
 function setRType(t){rtype=t;press("r-gider","r-gelir",t==="gider");opts("r-cat",t)}
 function setTake(v){ctake=v;press("c-take","c-add",v);$("ctitle").textContent=(v?"Hedeften para çek":"Hedefe para ekle")+(cgoal?" · "+cgoal.name:"")}
 function openSheet(id,focus){$(id).hidden=false;setTimeout(()=>$(focus).focus(),30)}
 function open(t){
   editing=t||null;setType(t?t.type:"gider");
-  $("f-amt").value=t?money(t.amount):"";$("f-cat").value=t?t.cat:CATS[ftype][0];
+  $("f-amt").value=t?money(t.amount):"";opts("f-cat",ftype,t?t.cat:CATS[ftype][0]);
   $("f-date").value=t?t.date:(ym(today())===cur?today():cur+"-01");$("f-note").value=t?t.note:"";
   $("f-cur").value=t?.cur||"TRY";$("f-rate").value=t?.rate?money(t.rate):(rateOf($("f-cur").value)&&t?.cur?money(rateOf(t.cur)):"");if(t?.cur)$("f-amt").value=money(t.orig);
   fillCards("f-card",t?.card||"");$("f-inst").value=String(t?.inst||1);updForm();
@@ -678,7 +702,7 @@ function open(t){
 }
 function openRec(r){
   redit=r||null;setRType(r?r.type:"gider");
-  $("r-name").value=r?r.name:"";$("r-amt").value=r?money(r.amount):"";$("r-cat").value=r?r.cat:"Faturalar";
+  $("r-name").value=r?r.name:"";$("r-amt").value=r?money(r.amount):"";opts("r-cat",rtype,r?r.cat:"Faturalar");
   $("r-freq").value=r?String(r.freq):"1";$("r-day").value=r?r.day:new Date().getDate();$("r-start").value=r?r.start:cur;$("r-active").checked=r?r.active!==false:true;
   $("rtitle").textContent=r?"Tekrarlayanı düzenle":"Tekrarlayan ödeme";$("rdel").hidden=!r;openSheet("rsheet","r-name");
 }
@@ -1283,6 +1307,34 @@ $("wform").onsubmit=async e=>{e.preventDefault();if($("wgo").disabled)return;clo
   }catch(err){render();toast("Bir kısmı silinemedi, tekrar deneyin")}
 };
 
+// ---- custom categories ----
+function renderCats(){
+  const used=c=>txs.filter(t=>t.cat===c).length;
+  $("catgrid").innerHTML=["gider","gelir"].map(t=>{const mine=lists.cats.filter(c=>c.type===t);
+    return `<div class="catcol"><h3>${t==="gider"?"Gider":"Gelir"} kategorileri</h3><div class="chips">${BASE[t].map(c=>`<span class="chip2">${esc(c)}</span>`).join("")}${mine.map(c=>`<span class="chip2 mine">${esc(c.name)}<button type="button" data-delcat="${esc(c.id)}" aria-label="${esc(c.name)} kategorisini sil">×</button></span>`).join("")}</div>${mine.length?"":`<p class="note">Henüz kendi ${t} kategoriniz yok.</p>`}</div>`}).join("");
+}
+async function addCat(name,type){
+  name=String(name||"").trim().replace(/\s+/g," ");
+  if(!name){toast("Kategori adı yazın");return null}
+  if(name==="__new"||name.length>24){toast("En fazla 24 karakter");return null}
+  const ex=catList(type).find(c=>c.toLocaleLowerCase("tr")===name.toLocaleLowerCase("tr"));
+  if(ex){toast(ex+" zaten var");return ex}
+  const c={id:uid(),name,type};
+  try{await putItem("cats",c);toast(name+" eklendi");return name}catch(e){toast("Kaydedilemedi");return null}
+}
+$("kc-add").onclick=async()=>{const n=await addCat($("kc-name").value,$("kc-type").value);if(n)$("kc-name").value=""};
+$("kc-name").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("kc-add").click()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-delcat]");if(!b)return;const c=lists.cats.find(x=>x.id===b.dataset.delcat);if(!c)return;
+  const n=txs.filter(t=>t.cat===c.name).length;await safe(()=>delItem("cats",c.id),c.name+" silindi"+(n?`; ${n} işlem bu adı korur`:""))});
+// "+ Yeni kategori…" in forms
+for(const p of ["f","r"]){
+  const sel=$(p+"-cat"),row=$(p+"-newrow"),inp=$(p+"-newcat"),type=()=>p==="f"?ftype:rtype;
+  sel.addEventListener("change",()=>{if(sel.value==="__new"){row.hidden=false;inp.value="";setTimeout(()=>inp.focus(),20);sel.value=sel.dataset.prev||CATS[type()][0]}else sel.dataset.prev=sel.value});
+  const ok=async()=>{const n=await addCat(inp.value,type());if(n){opts(p+"-cat",type(),n);row.hidden=true}};
+  row.querySelector("[data-newok]").onclick=ok;row.querySelector("[data-newno]").onclick=()=>{row.hidden=true};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ok()}});
+}
+
 // ---- boot ----
 loadLocal();
 const h0=location.hash.slice(1);show(TABS.includes(ALIAS[h0]||h0)?h0:"ozet");
@@ -1295,7 +1347,7 @@ render();
     const id=await u.id();if(!id)return;
     db=d;uidUser=id;
     const localCount=txs.length+lists.rec.length+lists.goals.length;
-    const toDb=()=>{if(mode!=="db"){mode="db";txs=[];budgets={};lists={rec:[],goals:[],cards:[],pays:[],rates:[],fx:[],loans:[],debts:[]}}};
+    const toDb=()=>{if(mode!=="db"){mode="db";txs=[];budgets={};lists={rec:[],goals:[],cards:[],pays:[],rates:[],fx:[],loans:[],debts:[],cats:[]}}};
     txCol().onSnapshot(s=>{
       toDb();
       txs=s.docs.map(x=>x.data()).filter(t=>t&&t.id&&t.amount);
