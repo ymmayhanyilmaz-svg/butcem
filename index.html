@@ -265,13 +265,52 @@ body.desk .sheet form{border-radius:20px;max-width:560px;max-height:88vh;padding
 body.desk .inst{display:none}
 body.desk .tx:hover{background:var(--card)}
 body.desk .tx{padding-left:8px;padding-right:8px;border-radius:8px}
+
+/* ---- şifre kilidi ---- */
+.lock{display:none;position:fixed;inset:0;z-index:50;background:var(--field);color:var(--fieldInk);align-items:center;justify-content:center;padding:24px}
+html.locked .lock{display:flex}
+.lock form[hidden]{display:none}
+.bell[hidden]{display:none}
+html.locked .app,html.locked nav.tabs,html.locked .sheet,html.locked .toast{display:none!important}
+.lock form{width:100%;max-width:340px;display:grid;gap:14px;text-align:center}
+.lock .lk-ico{width:64px;height:64px;margin:0 auto;border-radius:20px;background:#0b0b0b;color:var(--mint);display:grid;place-items:center}
+.lock .lk-ico svg{width:30px;height:30px}
+.lock h1{font:700 28px "Space Grotesk",sans-serif;margin:0}
+.lock p{margin:0}
+.lock input{height:56px;border:2px solid currentColor;border-radius:14px;background:var(--bg);color:var(--ink);font:700 24px "Space Grotesk",sans-serif;text-align:center;letter-spacing:.2em;padding:0 12px}
+.lock input.txt{letter-spacing:normal;font:600 18px Inter,sans-serif}
+.lock .btn{height:52px;font-size:17px;background:#0b0b0b;border-color:#0b0b0b;color:var(--mint)}
+.lock .lk-err{min-height:22px;color:var(--red);font-weight:600;font-size:15px}
+.lock .linkb{background:none;border:0;color:inherit;text-decoration:underline;font-size:15px;min-height:44px}
+.lock .danger{background:var(--red);border-color:var(--red);color:#fff}
+.lkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.lkrow select{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
 </style>
+<script>try{if(localStorage.getItem("butcem.lock"))document.documentElement.classList.add("locked")}catch(e){}</script>
 </head>
 <body>
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lk-h">
+  <form id="lkform" autocomplete="off">
+    <div class="lk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h1 id="lk-h">Bütçem kilitli</h1>
+    <p id="lk-msg">Devam etmek için şifrenizi girin.</p>
+    <input id="lk-in" type="password" aria-label="Şifre" autocomplete="current-password">
+    <div class="lk-err" id="lk-err" role="alert"></div>
+    <button class="btn" type="submit" id="lk-go">Kilidi aç</button>
+    <button class="linkb" type="button" id="lk-forgot">Şifremi unuttum</button>
+  </form>
+  <form id="lkreset" autocomplete="off" hidden>
+    <h1>Şifrenizi mi unuttunuz?</h1>
+    <p>Şifre geri getirilemez. Tek yol, bu uygulamadaki <b>bütün verileri silip</b> baştan başlamak. Daha önce indirdiğiniz bir yedek varsa sonra onu yükleyebilirsiniz.</p>
+    <label style="display:grid;gap:6px;font-weight:600">Onaylamak için SİL yazın<input id="lr-conf" class="txt" autocapitalize="characters" placeholder="SİL"></label>
+    <button class="btn danger" type="submit" id="lr-go" disabled>Verileri ve şifreyi sil</button>
+    <button class="linkb" type="button" id="lr-back">Vazgeç, şifreyi denerim</button>
+  </form>
+</div>
 <div class="app">
 <header class="hero">
   <div class="top">
-    <div class="brandrow"><div class="brand">Bütçem</div><button class="bell" id="bell" type="button" aria-label="Hatırlatmalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN" hidden>0</b></button></div>
+    <div class="brandrow"><div class="brand">Bütçem</div><button class="bell" id="bell" type="button" aria-label="Hatırlatmalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN" hidden>0</b></button><button class="bell" id="lockNow" type="button" aria-label="Şimdi kilitle" title="Şimdi kilitle" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div>
     <div class="mnav"><button id="prev" aria-label="Önceki ay">‹</button><span id="month">—</span><button id="next" aria-label="Sonraki ay">›</button></div>
   </div>
   <div class="bal"><small>Bu ayın bakiyesi</small><div class="num" id="bal">₺0</div></div>
@@ -345,6 +384,18 @@ body.desk .tx{padding-left:8px;padding-right:8px;border-radius:8px}
       <button class="btn" id="kc-add" type="button">Ekle</button>
     </div>
     <div class="grid" style="gap:20px" id="catgrid"></div>
+  </section>
+  <section id="guvenlik" hidden>
+    <hr>
+    <h2>Şifre koruması</h2>
+    <p class="note" id="lk-status" style="margin-top:-6px"></p>
+    <div id="lk-off"><p style="margin:8px 0 0">Uygulama açılırken şifre sorulsun; telefonunuzu ya da bilgisayarınızı kullanan biri bütçenizi göremesin.</p>
+      <div class="bk"><button class="btn" id="lk-set" type="button">Şifre belirle</button></div></div>
+    <div id="lk-on" hidden>
+      <div class="lkrow"><label for="lk-auto">Otomatik kilit</label><select id="lk-auto"><option value="0">Uygulamadan çıkınca hemen</option><option value="1">1 dakika sonra</option><option value="5">5 dakika sonra</option><option value="-1">Yalnızca açılışta</option></select></div>
+      <div class="bk"><button class="btn ghost" id="lk-now2" type="button">Şimdi kilitle</button><button class="btn ghost" id="lk-chg" type="button">Şifreyi değiştir</button><button class="btn danger" id="lk-del" type="button">Şifreyi kaldır</button></div>
+    </div>
+    <p class="note">Şifre yalnızca bu cihazda geçerlidir ve kendisi değil, çözülemeyen bir özeti saklanır. Şifreyi unutursanız geri getirilemez: verileri silip baştan başlamanız gerekir, bu yüzden ara ara yedek alın. Şifre, uygulamanın açılmasını engeller; cihazın kendisine erişebilen birine karşı verileri şifrelemez.</p>
   </section>
   <section id="veri" hidden>
     <hr>
@@ -577,6 +628,19 @@ body.desk .tx{padding-left:8px;padding-right:8px;border-radius:8px}
     <div class="acts"><button class="btn danger" type="submit" id="wgo" disabled>Hepsini sil</button></div>
   </form>
 </div>
+<div class="sheet" id="pwsheet" hidden>
+  <form id="lsform" autocomplete="off">
+    <div class="top"><h2 id="ls-title" style="margin:0">Şifre belirle</h2><button type="button" class="btn ghost" data-close>Vazgeç</button></div>
+    <label id="ls-curw">Mevcut şifre<input id="ls-cur" type="password" autocomplete="current-password"></label>
+    <div id="ls-neww">
+      <div class="seg"><button type="button" id="ls-pin" aria-pressed="true">PIN (rakam)</button><button type="button" id="ls-pass" aria-pressed="false">Şifre (harf ve rakam)</button></div>
+      <label><span id="ls-lab">Yeni PIN (4–8 rakam)</span><input id="ls-new" type="password" autocomplete="new-password"></label>
+      <label>Tekrar<input id="ls-rep" type="password" autocomplete="new-password"></label>
+    </div>
+    <p class="note" id="ls-err" style="margin:0;color:var(--red);font-weight:600" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit" id="ls-go">Kaydet</button></div>
+  </form>
+</div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo" type="button">Geri al</button></div>
 
 <script>
@@ -586,7 +650,7 @@ const catList=t=>[...BASE[t].filter(c=>c!=="Diğer"),...lists.cats.filter(c=>c.t
 const CATS={get gider(){return catList("gider")},get gelir(){return catList("gelir")}};
 const MONTHS=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const FREQ={1:"Her ay",3:"3 ayda bir",6:"6 ayda bir",12:"Yılda bir"};
-const TABS=["ozet","islemler","rapor","plan","hesap"],SECS=["ozet","islemler","rapor","hedefler","butce","kategoriler","veri","hesap"],GROUP={plan:["hedefler","butce","kategoriler","veri"]},ALIAS={hedefler:"plan",butce:"plan"};
+const TABS=["ozet","islemler","rapor","plan","hesap"],SECS=["ozet","islemler","rapor","hedefler","butce","kategoriler","guvenlik","veri","hesap"],GROUP={plan:["hedefler","butce","kategoriler","guvenlik","veri"]},ALIAS={hedefler:"plan",butce:"plan"};
 const LS="butcem.v1";
 const APP=window.BUTCEM_APP||""; // "desktop" | "android" | "" (web)
 const $=i=>document.getElementById(i);
@@ -601,7 +665,7 @@ const dim=k=>{const[y,m]=k.split("-").map(Number);return new Date(y,m,0).getDate
 const longDate=s=>new Date(s+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 const money=n=>String(n).replace(".",",");
 
-let wipeSnap=null,txs=[],budgets={},lists={rec:[],goals:[],cards:[],pays:[],rates:[],fx:[],loans:[],debts:[],cats:[]},mode="local",db=null,uidUser=null,lastDel=null,toastT;
+let forgetMode=false,wipeSnap=null,txs=[],budgets={},lists={rec:[],goals:[],cards:[],pays:[],rates:[],fx:[],loans:[],debts:[],cats:[]},mode="local",db=null,uidUser=null,lastDel=null,toastT;
 const now=new Date();
 let cur=now.getFullYear()+"-"+pad(now.getMonth()+1);
 let tab="ozet",ftype="gider",rtype="gider",ctake=false,editing=null,redit=null,gedit=null,cgoal=null;
@@ -647,7 +711,7 @@ function render(){
   const exp=mt.filter(t=>t.type==="gider").reduce((a,t)=>a+t.amount,0);
   $("bal").textContent=fmt(inc-exp);$("inc").textContent=fmt(inc);$("exp").textContent=fmt(exp);
   $("status").textContent=mode==="db"?"Hesabınızda kayıtlı · tüm cihazlarınızda":"Bu cihazda kayıtlı";
-  $("where").textContent=mode==="db"?"Verileriniz claude.ai hesabınızda saklanıyor ve giriş yaptığınız her cihazda görünür.":"Verileriniz yalnızca bu telefonun tarayıcısında saklanıyor.";
+  $("where").textContent=mode==="db"?"Verileriniz claude.ai hesabınızda saklanıyor ve giriş yaptığınız her cihazda görünür.":(APP==="desktop"?"Verileriniz yalnızca bu bilgisayarda saklanıyor.":APP==="android"?"Verileriniz yalnızca bu telefonda saklanıyor.":"Verileriniz yalnızca bu cihazın tarayıcısında saklanıyor.");
 
   // pending recurring
   const pend=lists.rec.filter(r=>due(r,cur)&&!paid(r,cur)).sort((a,b)=>(+a.day)-(+b.day));
@@ -757,7 +821,7 @@ $("addRec").onclick=()=>openRec();$("addGoal").onclick=()=>openGoal();
 document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s||e.target.closest("[data-close]"))close()}));
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 {const mq=matchMedia("(min-width:1000px) and (pointer:fine)");const set=()=>document.body.classList.toggle("desk",APP==="desktop"||(!APP&&mq.matches));set();mq.addEventListener?.("change",set)}
-addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;const t=e.target,typing=t.closest&&t.closest("input,select,textarea,[contenteditable]");if(typing||[...document.querySelectorAll(".sheet")].some(x=>!x.hidden))return;
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;if(document.documentElement.classList.contains("locked"))return;if(e.key==="l"||e.key==="L"){if(LK.get()&&!e.target.closest?.("input,select,textarea")&&![...document.querySelectorAll(".sheet")].some(x=>!x.hidden)){e.preventDefault();LK.lock()}return}const t=e.target,typing=t.closest&&t.closest("input,select,textarea,[contenteditable]");if(typing||[...document.querySelectorAll(".sheet")].some(x=>!x.hidden))return;
   const k=e.key;if(k==="n"||k==="N"||k==="+"){e.preventDefault();open()}else if(k==="ArrowLeft")shift(-1);else if(k==="ArrowRight")shift(1);else if(k==="/"){e.preventDefault();show("islemler");$("q").focus()}else if(/^[1-5]$/.test(k))show(["ozet","islemler","rapor","plan","hesap"][k-1])});
 $("t-gider").onclick=()=>setType("gider");$("t-gelir").onclick=()=>setType("gelir");
 $("r-gider").onclick=()=>setRType("gider");$("r-gelir").onclick=()=>setRType("gelir");
@@ -1342,6 +1406,54 @@ $("nics").onclick=async()=>{const{n,text}=icsText();if(!n){toast("Takvime eklene
   try{await dl.save({filename:"butcem-hatirlatmalar.ics",data:text});toast(n+" hatırlatma takvim dosyasına yazıldı")}catch(e){toast("İndirme yapılmadı")}};
 $("nform").onsubmit=e=>e.preventDefault();
 // ---- wipe ----
+
+// ---- şifre kilidi ----
+const LK={key:"butcem.lock",fk:"butcem.lockfail",
+  get(){try{return JSON.parse(localStorage.getItem(this.key)||"null")}catch(e){return null}},
+  put(v){if(v)localStorage.setItem(this.key,JSON.stringify(v));else localStorage.removeItem(this.key)},
+  ok(){return !!(window.crypto&&crypto.subtle&&window.TextEncoder)},
+  b64(u){return btoa(String.fromCharCode(...new Uint8Array(u)))},
+  ub(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))},
+  async hash(pw,salt,it){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw.normalize("NFC")),"PBKDF2",false,["deriveBits"]);return this.b64(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:it},k,256))},
+  async make(pw,kind,auto){const salt=crypto.getRandomValues(new Uint8Array(16)),i=150000;return{v:1,kind,auto,i,s:this.b64(salt),h:await this.hash(pw,salt,i)}},
+  async check(pw){const L=this.get();if(!L)return true;const h=await this.hash(pw,this.ub(L.s),L.i);let d=h.length^L.h.length;for(let j=0;j<Math.min(h.length,L.h.length);j++)d|=h.charCodeAt(j)^L.h.charCodeAt(j);return d===0},
+  fails(){try{return JSON.parse(localStorage.getItem(this.fk)||'{"n":0,"until":0}')}catch(e){return{n:0,until:0}}},
+  setFails(f){try{f?localStorage.setItem(this.fk,JSON.stringify(f)):localStorage.removeItem(this.fk)}catch(e){}},
+  lock(){if(!this.get())return;close();document.documentElement.classList.add("locked");$("lkform").hidden=false;$("lkreset").hidden=true;prepLock();setTimeout(()=>$("lk-in").focus(),50)},
+};
+function prepLock(){const L=LK.get();if(!L)return;const pin=L.kind==="pin";const i=$("lk-in");i.value="";i.inputMode=pin?"numeric":"text";i.classList.toggle("txt",!pin);i.placeholder=pin?"PIN":"Şifre";$("lk-msg").textContent=pin?"Devam etmek için PIN'inizi girin.":"Devam etmek için şifrenizi girin.";waitTick()}
+let lkT=null;function waitTick(){clearTimeout(lkT);const f=LK.fails(),left=Math.ceil((f.until-Date.now())/1000);if(left>0){$("lk-go").disabled=true;$("lk-err").textContent=`Çok fazla yanlış deneme. ${left} saniye bekleyin.`;lkT=setTimeout(waitTick,1000)}else{$("lk-go").disabled=false;if(f.until)$("lk-err").textContent=""}}
+function lockUI(){const L=LK.get();$("lk-off").hidden=!!L;$("lk-on").hidden=!L;$("lockNow").hidden=!L;
+  $("lk-status").textContent=!LK.ok()?"Bu tarayıcı şifre korumasını desteklemiyor.":L?(L.kind==="pin"?"Açık · PIN ile korunuyor":"Açık · şifre ile korunuyor"):"Kapalı";
+  $("lk-set").disabled=!LK.ok();if(L)$("lk-auto").value=String(L.auto??1);if(!L)document.documentElement.classList.remove("locked")}
+$("lkform").onsubmit=async e=>{e.preventDefault();const f=LK.fails();if(f.until>Date.now())return;const v=$("lk-in").value;if(!v)return;$("lk-go").disabled=true;
+  let good=false;try{good=await LK.check(v)}catch(err){}
+  if(good){LK.setFails(null);$("lk-err").textContent="";$("lk-in").value="";document.documentElement.classList.remove("locked");hiddenAt=0;$("lk-go").disabled=false;return}
+  const n=f.n+1,until=n%5===0?Date.now()+30000*2**(n/5-1):0;LK.setFails({n,until});$("lk-in").value="";$("lk-err").textContent=until?"":`Yanlış ${LK.get()?.kind==="pin"?"PIN":"şifre"}. Tekrar deneyin.`;waitTick();$("lk-in").focus()};
+$("lk-forgot").onclick=()=>{$("lkform").hidden=true;$("lkreset").hidden=false;$("lr-conf").value="";$("lr-go").disabled=true;setTimeout(()=>$("lr-conf").focus(),30)};
+$("lr-back").onclick=()=>{$("lkreset").hidden=true;$("lkform").hidden=false;prepLock();$("lk-in").focus()};
+$("lr-conf").oninput=()=>{$("lr-go").disabled=$("lr-conf").value.trim().toLocaleUpperCase("tr")!=="SİL"};
+$("lkreset").onsubmit=e=>{e.preventDefault();if($("lr-go").disabled)return;forgetMode=true;LK.put(null);LK.setFails(null);document.documentElement.classList.remove("locked");$("lkreset").hidden=true;$("lkform").hidden=false;
+  $("w-conf").value="SİL";$("wgo").disabled=false;$("wform").requestSubmit()};
+let lsMode="set",lsKind="pin";
+function lsKindSet(k){lsKind=k;$("ls-pin").setAttribute("aria-pressed",k==="pin");$("ls-pass").setAttribute("aria-pressed",k!=="pin");$("ls-lab").textContent=k==="pin"?"Yeni PIN (4–8 rakam)":"Yeni şifre (en az 6 karakter)";for(const id of["ls-new","ls-rep"]){$(id).inputMode=k==="pin"?"numeric":"text";$(id).value=""}}
+function lsOpen(m){lsMode=m;const L=LK.get();$("ls-title").textContent={set:"Şifre belirle",chg:"Şifreyi değiştir",del:"Şifreyi kaldır"}[m];$("ls-curw").hidden=m==="set";$("ls-neww").hidden=m==="del";$("ls-cur").value="";$("ls-err").textContent="";
+  $("ls-go").textContent=m==="del"?"Şifreyi kaldır":"Kaydet";$("ls-go").classList.toggle("danger",m==="del");lsKindSet(L?.kind||"pin");$("pwsheet").hidden=false;setTimeout(()=>$(m==="set"?"ls-new":"ls-cur").focus(),30)}
+$("ls-pin").onclick=()=>lsKindSet("pin");$("ls-pass").onclick=()=>lsKindSet("pass");
+$("lk-set").onclick=()=>lsOpen("set");$("lk-chg").onclick=()=>lsOpen("chg");$("lk-del").onclick=()=>lsOpen("del");
+$("lk-now2").onclick=()=>LK.lock();$("lockNow").onclick=()=>LK.lock();
+$("lk-auto").onchange=()=>{const L=LK.get();if(L){L.auto=+$("lk-auto").value;LK.put(L);toast("Otomatik kilit ayarlandı")}};
+$("lsform").onsubmit=async e=>{e.preventDefault();const err=m=>{$("ls-err").textContent=m};const L=LK.get();
+  if(lsMode!=="set"&&!(await LK.check($("ls-cur").value)))return err("Mevcut şifre yanlış.");
+  if(lsMode==="del"){LK.put(null);LK.setFails(null);close();lockUI();toast("Şifre kaldırıldı");return}
+  const a=$("ls-new").value,b=$("ls-rep").value;
+  if(lsKind==="pin"&&!/^\d{4,8}$/.test(a))return err("PIN 4–8 rakamdan oluşmalı.");
+  if(lsKind==="pass"&&a.length<6)return err("Şifre en az 6 karakter olmalı.");
+  if(a!==b)return err("İki giriş aynı değil.");
+  $("ls-go").disabled=true;try{LK.put(await LK.make(a,lsKind,L?.auto??1));LK.setFails(null);close();lockUI();toast(lsMode==="set"?"Şifre koruması açıldı":"Şifre değiştirildi")}catch(x){err("Kaydedilemedi: "+(x.message||x))}finally{$("ls-go").disabled=false}};
+let hiddenAt=0;
+document.addEventListener("visibilitychange",()=>{const L=LK.get();if(!L||L.auto<0)return;if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>=(L.auto||0)*60000)LK.lock()});
+lockUI();if(LK.get()&&document.documentElement.classList.contains("locked"))LK.lock();
 $("wipeBtn").onclick=()=>{const n=txs.length+Object.keys(lists).reduce((a,k)=>a+lists[k].length,0)+Object.keys(budgets).length;
   $("wsum").textContent=n?`${txs.length} işlem ve ${n-txs.length} diğer kayıt (kart, kredi, hedef, limit, kur, borç…) kalıcı olarak silinecek.`:"Silinecek kayıt yok; yalnızca ayarlar sıfırlanacak.";
   $("w-conf").value="";$("wgo").disabled=true;$("wbk").hidden=!dl;$("wsheet").hidden=false;setTimeout(()=>$("w-conf").focus(),30)};
@@ -1355,12 +1467,12 @@ $("wform").onsubmit=async e=>{e.preventDefault();if($("wgo").disabled)return;clo
       for(const c of Object.keys(budgets))await putBudget(c,0);
       for(const k of Object.keys(lists))for(const o of lists[k].slice())await lCol(k).doc(o.id).delete();
     }else{txs=[];budgets={};for(const k in lists)lists[k]=[];saveLocal()}
-    try{for(const k of Object.keys(localStorage))if(k.startsWith("butcem.")&&k!==LS)localStorage.removeItem(k)}catch(e){}
+    try{for(const k of Object.keys(localStorage))if(k.startsWith("butcem.")&&k!==LS&&(forgetMode||k!=="butcem.lock"))localStorage.removeItem(k)}catch(e){}
     try{if(window.caches)await caches.delete("butcem-data")}catch(e){}
     nset=JSON.parse(JSON.stringify(NDEF));lastDel=null;
     cur=ym(today());$("q").value="";$("ft").value="";$("rp").value="6";
     render();show("ozet");scrollTo(0,0);
-    wipeSnap=snap;toast("Tüm veriler silindi",true,12000);
+    if(forgetMode){forgetMode=false;wipeSnap=null;lockUI();toast("Veriler ve şifre silindi. Uygulama baştan başladı.")}else{wipeSnap=snap;toast("Tüm veriler silindi",true,12000)}
   }catch(err){render();toast("Bir kısmı silinemedi, tekrar deneyin")}
 };
 
