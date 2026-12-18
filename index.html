@@ -262,7 +262,8 @@ body.desk main{padding:28px 40px;max-width:1360px}
 body.desk .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px}
 body.desk .sheet{align-items:center}
 body.desk .sheet form{border-radius:20px;max-width:560px;max-height:88vh;padding:24px}
-body.desk .inst{display:none}
+body.desk .inst:not(.lkp){display:none}
+.bell.on{background:currentColor}.bell.on svg{color:var(--field)}
 body.desk .tx:hover{background:var(--card)}
 body.desk .tx{padding-left:8px;padding-right:8px;border-radius:8px}
 
@@ -311,7 +312,7 @@ html.locked .app,html.locked nav.tabs,html.locked .sheet,html.locked .toast{disp
 <div class="app">
 <header class="hero">
   <div class="top">
-    <div class="brandrow"><div class="brand">Bütçem</div><button class="bell" id="bell" type="button" aria-label="Hatırlatmalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN" hidden>0</b></button><button class="bell" id="lockNow" type="button" aria-label="Şimdi kilitle" title="Şimdi kilitle" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div>
+    <div class="brandrow"><div class="brand">Bütçem</div><button class="bell" id="bell" type="button" aria-label="Hatırlatmalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN" hidden>0</b></button><button class="bell" id="lockNow" type="button" aria-label="Şifre koruması" title="Şifre koruması"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div>
     <div class="mnav"><button id="prev" aria-label="Önceki ay">‹</button><span id="month">—</span><button id="next" aria-label="Sonraki ay">›</button></div>
   </div>
   <div class="bal"><small>Bu ayın bakiyesi</small><div class="num" id="bal">₺0</div></div>
@@ -320,6 +321,11 @@ html.locked .app,html.locked nav.tabs,html.locked .sheet,html.locked .toast{disp
 </header>
 <main>
   <section id="ozet">
+    <div class="inst lkp" id="lkpromo" hidden>
+      <div class="head"><h2>Bütçenizi şifreyle koruyun</h2></div>
+      <p style="margin:0">Uygulama her açılışta PIN ya da şifre sorsun; telefonunuzu veya bilgisayarınızı kullanan başkası bütçenizi göremesin.</p>
+      <div class="bk" style="margin-bottom:0"><button class="btn" id="lkp-set" type="button">Şifre belirle</button><button class="btn ghost" id="lkp-no" type="button">Şimdi değil</button></div>
+    </div>
     <div class="inst" id="inst" hidden>
       <div class="head"><h2>Telefonunuza uygulama gibi ekleyin</h2><button class="btn ghost" id="instX" type="button">Kapat</button></div>
       <ol>
@@ -1424,7 +1430,7 @@ const LK={key:"butcem.lock",fk:"butcem.lockfail",
 };
 function prepLock(){const L=LK.get();if(!L)return;const pin=L.kind==="pin";const i=$("lk-in");i.value="";i.inputMode=pin?"numeric":"text";i.classList.toggle("txt",!pin);i.placeholder=pin?"PIN":"Şifre";$("lk-msg").textContent=pin?"Devam etmek için PIN'inizi girin.":"Devam etmek için şifrenizi girin.";waitTick()}
 let lkT=null;function waitTick(){clearTimeout(lkT);const f=LK.fails(),left=Math.ceil((f.until-Date.now())/1000);if(left>0){$("lk-go").disabled=true;$("lk-err").textContent=`Çok fazla yanlış deneme. ${left} saniye bekleyin.`;lkT=setTimeout(waitTick,1000)}else{$("lk-go").disabled=false;if(f.until)$("lk-err").textContent=""}}
-function lockUI(){const L=LK.get();$("lk-off").hidden=!!L;$("lk-on").hidden=!L;$("lockNow").hidden=!L;
+function lockUI(){const L=LK.get();$("lk-off").hidden=!!L;$("lk-on").hidden=!L;$("lockNow").hidden=!LK.ok();$("lockNow").title=$("lockNow").ariaLabel=L?"Şimdi kilitle":"Şifre belirle";$("lockNow").classList.toggle("on",!!L);{let off=false;try{off=localStorage.getItem("butcem.lkpromo")==="1"}catch(e){}$("lkpromo").hidden=!!L||off||!LK.ok()}
   $("lk-status").textContent=!LK.ok()?"Bu tarayıcı şifre korumasını desteklemiyor.":L?(L.kind==="pin"?"Açık · PIN ile korunuyor":"Açık · şifre ile korunuyor"):"Kapalı";
   $("lk-set").disabled=!LK.ok();if(L)$("lk-auto").value=String(L.auto??1);if(!L)document.documentElement.classList.remove("locked")}
 $("lkform").onsubmit=async e=>{e.preventDefault();const f=LK.fails();if(f.until>Date.now())return;const v=$("lk-in").value;if(!v)return;$("lk-go").disabled=true;
@@ -1442,7 +1448,8 @@ function lsOpen(m){lsMode=m;const L=LK.get();$("ls-title").textContent={set:"Şi
   $("ls-go").textContent=m==="del"?"Şifreyi kaldır":"Kaydet";$("ls-go").classList.toggle("danger",m==="del");lsKindSet(L?.kind||"pin");$("pwsheet").hidden=false;setTimeout(()=>$(m==="set"?"ls-new":"ls-cur").focus(),30)}
 $("ls-pin").onclick=()=>lsKindSet("pin");$("ls-pass").onclick=()=>lsKindSet("pass");
 $("lk-set").onclick=()=>lsOpen("set");$("lk-chg").onclick=()=>lsOpen("chg");$("lk-del").onclick=()=>lsOpen("del");
-$("lk-now2").onclick=()=>LK.lock();$("lockNow").onclick=()=>LK.lock();
+$("lk-now2").onclick=()=>LK.lock();$("lockNow").onclick=()=>LK.get()?LK.lock():lsOpen("set");
+$("lkp-set").onclick=()=>lsOpen("set");$("lkp-no").onclick=()=>{try{localStorage.setItem("butcem.lkpromo","1")}catch(e){}$("lkpromo").hidden=true;toast("İsterseniz sonra üstteki kilit simgesinden şifre koyabilirsiniz")};
 $("lk-auto").onchange=()=>{const L=LK.get();if(L){L.auto=+$("lk-auto").value;LK.put(L);toast("Otomatik kilit ayarlandı")}};
 $("lsform").onsubmit=async e=>{e.preventDefault();const err=m=>{$("ls-err").textContent=m};const L=LK.get();
   if(lsMode!=="set"&&!(await LK.check($("ls-cur").value)))return err("Mevcut şifre yanlış.");
