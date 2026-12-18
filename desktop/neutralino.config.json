@@ -9,17 +9,25 @@
   "enableServer": true,
   "injectGlobals": true,
   "enableNativeAPI": true,
-  "nativeAllowList": ["app.*", "os.showSaveDialog", "os.getPath", "filesystem.writeFile"],
+  "nativeAllowList": [
+    "app.*",
+    "os.showSaveDialog",
+    "os.getPath",
+    "filesystem.writeFile"
+  ],
   "tokenSecurity": "one-time",
-  "logging": { "enabled": false, "writeToLogFile": false },
+  "logging": {
+    "enabled": false,
+    "writeToLogFile": false
+  },
   "globalVariables": {},
   "modes": {
     "window": {
-      "title": "Bütçem",
-      "width": 1100,
-      "height": 820,
-      "minWidth": 360,
-      "minHeight": 560,
+      "title": "Bütçem — Masaüstü",
+      "width": 1280,
+      "height": 860,
+      "minWidth": 900,
+      "minHeight": 600,
       "center": true,
       "icon": "/resources/icon-512.png",
       "enableInspector": false,

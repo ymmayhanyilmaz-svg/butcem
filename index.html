@@ -236,6 +236,35 @@ input[type=checkbox]{accent-color:#1a8f55}
 .bk label.btn{display:inline-flex;align-items:center;color:var(--ink);font-size:16px;cursor:pointer}
 .bk label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px;color:var(--ink)}.dbtn .btn{height:40px;padding:0 12px}
+
+/* ---- masaüstü düzeni ---- */
+.kbd{display:none}
+body.desk .app{max-width:none;margin:0;padding:0 0 32px 240px}
+body.desk nav.tabs{top:0;bottom:0;right:auto;width:240px;border-top:0;border-right:1px solid var(--line);flex-direction:column;justify-content:flex-start;padding:24px 14px;background:var(--bg)}
+body.desk nav.tabs::before{content:"Bütçem";font:700 24px "Space Grotesk",sans-serif;padding:0 12px 20px}
+body.desk nav.tabs div{display:flex;flex-direction:column;gap:2px;max-width:none}
+body.desk nav.tabs button{height:44px;text-align:left;padding:0 14px;border-radius:10px;font-size:15px;color:var(--ink);font-weight:500;display:flex;align-items:center;justify-content:space-between}
+body.desk nav.tabs button:hover{background:var(--card)}
+body.desk nav.tabs button[aria-current=page]{background:var(--field);color:var(--fieldInk);font-weight:700}
+body.desk nav.tabs button[data-key]::after{content:attr(data-key);font-size:12px;color:var(--mute);font-weight:500;border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:20px}
+body.desk nav.tabs .add{order:-1;margin-bottom:14px;height:48px;padding:0;display:block}
+body.desk nav.tabs .add span{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:12px;font:700 16px/1 Inter,sans-serif;border:2px solid #0b0b0b}
+body.desk nav.tabs .add span::after{content:" İşlem ekle";white-space:pre}
+body.desk .kbd{display:block;margin-top:auto;font-size:12px;color:var(--mute);line-height:1.7;padding:0 12px}
+body.desk .kbd b{display:inline-block;min-width:20px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:0 4px;font-weight:600;color:var(--ink)}
+body.desk header.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:40px;align-items:end;padding:22px 40px 26px}
+body.desk header.hero .top{grid-column:1/-1}
+body.desk header.hero .brand{display:none}
+body.desk .bal .num{font-size:clamp(40px,4.4vw,60px)}
+body.desk .split{margin-top:0}
+body.desk .status{grid-column:1/-1}
+body.desk main{padding:28px 40px;max-width:1360px}
+body.desk .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px}
+body.desk .sheet{align-items:center}
+body.desk .sheet form{border-radius:20px;max-width:560px;max-height:88vh;padding:24px}
+body.desk .inst{display:none}
+body.desk .tx:hover{background:var(--card)}
+body.desk .tx{padding-left:8px;padding-right:8px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -359,13 +388,13 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 </main>
 </div>
 <nav class="tabs" aria-label="Sekmeler"><div>
-  <button data-tab="ozet" aria-current="page">Özet</button>
-  <button data-tab="islemler">İşlemler</button>
+  <button data-tab="ozet" data-key="1" aria-current="page">Özet</button>
+  <button data-tab="islemler" data-key="2">İşlemler</button>
   <button class="add" id="addBtn" aria-label="İşlem ekle"><span>+</span></button>
-  <button data-tab="rapor">Rapor</button>
-  <button data-tab="plan">Plan</button>
-  <button data-tab="hesap">Hesaplar</button>
-</div></nav>
+  <button data-tab="rapor" data-key="3">Rapor</button>
+  <button data-tab="plan" data-key="4">Plan</button>
+  <button data-tab="hesap" data-key="5">Hesaplar</button>
+</div><p class="kbd"><b>N</b> yeni işlem<br><b>←</b> <b>→</b> önceki / sonraki ay<br><b>/</b> işlemlerde ara<br><b>Esc</b> pencereyi kapat</p></nav>
 
 <div class="sheet" id="rsheet" hidden>
   <form id="rform" autocomplete="off">
@@ -713,7 +742,7 @@ function openGoal(g){
   $("gtitle").textContent=g?"Hedefi düzenle":"Yeni hedef";$("gdel").hidden=!g;openSheet("gsheet","g-name");
 }
 function openContrib(g){cgoal=g;setTake(false);$("c-amt").value="";$("c-date").value=today();openSheet("csheet","c-amt")}
-function close(){document.querySelectorAll(".sheet").forEach(s=>s.hidden=true);editing=redit=gedit=cgoal=null}
+function close(){if(document.activeElement?.closest?.(".sheet"))document.activeElement.blur();document.querySelectorAll(".sheet").forEach(s=>s.hidden=true);editing=redit=gedit=cgoal=null}
 function toast(msg,undo,ms){clearTimeout(toastT);$("tmsg").textContent=msg;$("undo").hidden=!undo;$("toast").hidden=false;toastT=setTimeout(()=>$("toast").hidden=true,ms||5000)}
 const parse=s=>{s=String(s).trim().replace(/\s|₺/g,"");if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");if(/,\d{1,2}$/.test(s)||s.includes(","))s=s.replace(/\./g,"").replace(",",".");return Math.round(parseFloat(s)*100)/100};
 function amtOk(id){const v=parse($(id).value);if(!(v>0)){$(id).setCustomValidity("Geçerli bir tutar girin");$(id).reportValidity();return 0}return v}
@@ -727,6 +756,9 @@ $("addBtn").onclick=()=>open();$("close").onclick=close;
 $("addRec").onclick=()=>openRec();$("addGoal").onclick=()=>openGoal();
 document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s||e.target.closest("[data-close]"))close()}));
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+{const mq=matchMedia("(min-width:1000px) and (pointer:fine)");const set=()=>document.body.classList.toggle("desk",APP==="desktop"||(!APP&&mq.matches));set();mq.addEventListener?.("change",set)}
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;const t=e.target,typing=t.closest&&t.closest("input,select,textarea,[contenteditable]");if(typing||[...document.querySelectorAll(".sheet")].some(x=>!x.hidden))return;
+  const k=e.key;if(k==="n"||k==="N"||k==="+"){e.preventDefault();open()}else if(k==="ArrowLeft")shift(-1);else if(k==="ArrowRight")shift(1);else if(k==="/"){e.preventDefault();show("islemler");$("q").focus()}else if(/^[1-5]$/.test(k))show(["ozet","islemler","rapor","plan","hesap"][k-1])});
 $("t-gider").onclick=()=>setType("gider");$("t-gelir").onclick=()=>setType("gelir");
 $("r-gider").onclick=()=>setRType("gider");$("r-gelir").onclick=()=>setRType("gelir");
 $("c-add").onclick=()=>setTake(false);$("c-take").onclick=()=>setTake(true);
