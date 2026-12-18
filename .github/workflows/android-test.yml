@@ -1,0 +1,65 @@
+name: Android denemesi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/android-test.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 34]
+    steps:
+      - name: APK'yı indir
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download -R ${{ github.repository }} -p Butcem-Android.apk -D .
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emülatörde aç
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            mkdir -p out
+            adb install -r Butcem-Android.apk 2>&1 | tee out/install-${{ matrix.api }}.txt
+            adb logcat -c
+            adb shell monkey -p tr.butcem.app -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb exec-out screencap -p > out/ekran-${{ matrix.api }}.png
+            adb shell dumpsys activity activities | grep -i "mResumedActivity\|topResumedActivity" > out/aktivite-${{ matrix.api }}.txt || true
+            adb shell pidof tr.butcem.app > out/pid-${{ matrix.api }}.txt || echo "CALISMIYOR" > out/pid-${{ matrix.api }}.txt
+            adb shell dumpsys webviewupdate | grep -i "version\|package" | head -5 > out/webview-${{ matrix.api }}.txt || true
+            adb logcat -d -v brief > out/logcat-${{ matrix.api }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "sonuc-${{ matrix.api }}", path: out/ }
+
+  kaydet:
+    needs: emulator
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Sonuçları dala yaz
+        run: |
+          cd out
+          for f in logcat-*.txt; do grep -iE "AndroidRuntime|FATAL|chromium|Capacitor|Console|tr.butcem|crash|Exception" "$f" | head -400 > "ozet-$f" || true; done
+          git init -q -b android-test
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Android denemesi sonuçları"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" android-test
