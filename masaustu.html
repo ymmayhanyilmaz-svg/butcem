@@ -72,7 +72,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <body>
 <header class="hero">
   <div class="wrap">
-    <nav class="nav"><a class="brand" href="./"><img src="icon-192.png" alt="">Bütçem</a><a class="alt" href="indir.html">Telefon sürümü →</a></nav>
+    <nav class="nav"><a class="brand" href="./"><img src="icon-192.png" alt="">Bütçem</a><a class="alt" href="telefon.html">Telefon sürümü →</a></nav>
     <div class="intro">
       <span class="kicker">Masaüstü programı</span>
       <h1>Bütçeniz büyük ekranda.</h1>
@@ -140,7 +140,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<footer><div class="wrap"><span>Bütçem · ücretsiz bütçe takibi</span><span><a href="indir.html">Telefon sürümü</a> · <a href="./">Tarayıcıda kullan</a></span></div></footer>
+<footer><div class="wrap"><span>Bütçem · ücretsiz bütçe takibi</span><span><a href="telefon.html">Telefon sürümü</a> · <a href="./">Tarayıcıda kullan</a></span></div></footer>
 
 <script>
 const u=navigator.userAgent,os=/android|iphone|ipad|ipod/i.test(u)?"":/windows/i.test(u)?"win":/macintosh/i.test(u)?"mac":/linux/i.test(u)?"linux":"";
@@ -148,7 +148,7 @@ const M={win:["Windows için indir","Windows 10 ve 11 · tek dosya, 3 MB · kuru
 const card=document.querySelector('[data-os="'+os+'"]');
 if(card){card.classList.add("me");card.querySelector("h3").insertAdjacentHTML("beforeend",'<span class="tag">Sizin bilgisayarınız</span>');card.parentNode.prepend(card);
   document.getElementById("main").href=card.querySelector("a.btn").href;document.getElementById("mainTxt").textContent=M[os][0];document.getElementById("mainMeta").textContent=M[os][1]}
-else if(/android|iphone|ipad|ipod/i.test(u)){document.getElementById("mainMeta").innerHTML='Bu sayfa bilgisayar içindir. Telefon için <a href="indir.html"><b>telefon sürümüne</b></a> gidin.'}
+else if(/android|iphone|ipad|ipod/i.test(u)){document.getElementById("mainMeta").innerHTML='Bu sayfa bilgisayar içindir. Telefon için <a href="telefon.html"><b>telefon sürümüne</b></a> gidin.'}
 </script>
 </body>
 </html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bütçem telefon uygulamasını indir</title>
+<meta name="description" content="Bütçem telefon uygulaması: Android ve iPhone için ücretsiz, internetsiz çalışan bütçe takibi.">
+<meta property="og:title" content="Bütçem — telefon uygulaması">
+<meta property="og:description" content="Gelir, gider, kredi, kart ve birikim takibi cebinizde. Ödeme hatırlatmaları, şifre koruması. Ücretsiz.">
+<meta property="og:image" content="https://ymmayhanyilmaz-svg.github.io/butcem/ekran/telefon-ozet.webp">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--mint:#b8f5d0;--g:#1a8f55;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#4f5b54,#a3b3a9);--line:light-dark(#0b0b0b,#2b3a31);--card:light-dark(#f4f6f5,#141a16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.hero{background:var(--mint);color:#0b0b0b;padding:22px 0 0;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",system-ui,sans-serif;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.nav a.alt{font-weight:600;font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;padding-top:48px}
+.intro{display:grid;gap:18px;padding-bottom:56px}
+.kicker{display:inline-block;justify-self:start;background:#0b0b0b;color:var(--mint);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+h1{font:700 clamp(40px,6.4vw,68px)/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+.lead{font-size:clamp(17px,2vw,20px);margin:0;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+a.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;padding:0 22px;height:56px;font-size:17px;border:2px solid #0b0b0b}
+a.btn.primary{background:#0b0b0b;color:var(--mint)}
+a.btn.sec{background:transparent;color:#0b0b0b;height:48px;font-size:15px;padding:0 16px}
+a.btn svg{width:22px;height:22px;flex:none}
+.meta{font-size:14px;opacity:.85}
+.qr{display:none;align-items:center;gap:16px;background:#fff;border:2px solid #0b0b0b;border-radius:16px;padding:12px 16px 12px 12px;justify-self:start;margin-top:6px}
+.qr img{width:104px;height:104px;display:block}
+.qr b{display:block;font:700 17px "Space Grotesk",sans-serif}
+.qr span{font-size:14px;color:#333}
+.desk .qr{display:flex}
+.phones{position:relative;height:520px;display:flex;justify-content:center;align-items:flex-end}
+.phone{width:240px;border:8px solid #0b0b0b;border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;background:#0b0b0b;box-shadow:0 -10px 50px rgba(11,11,11,.18);line-height:0}
+.phone img{width:100%;height:auto;display:block;border-radius:28px 28px 0 0}
+.phone.a{height:480px;transform:rotate(-4deg) translateX(30px);z-index:1}
+.phone.b{height:440px;transform:rotate(5deg) translateX(-30px);opacity:.97}
+section{padding:72px 0}
+h2{font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 32px;max-width:60ch}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.feat{background:var(--card);border-radius:18px;padding:22px}
+.feat b{display:block;font:700 19px "Space Grotesk",sans-serif;margin-bottom:6px}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--mint);color:#0b0b0b;display:grid;place-items:center;margin-bottom:14px}
+.feat .ic svg{width:22px;height:22px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.gal figure{margin:0}
+.gal a{display:block;border:6px solid #0b0b0b;border-radius:26px;overflow:hidden;line-height:0;background:#0b0b0b}
+.gal img{width:100%;height:auto;border-radius:20px}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}
+.dl{background:var(--card)}
+.oss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.os{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.os.me{border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 25%,transparent)}
+.os h3{font:700 22px "Space Grotesk",sans-serif;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.os .tag{font:700 12px Inter,sans-serif;background:var(--g);color:#fff;border-radius:999px;padding:2px 9px}
+.os p{margin:0;color:var(--mute);font-size:14px}
+.os ol{margin:0;padding-left:20px;font-size:15px;display:grid;gap:6px}
+.os .tip{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px}
+.os a.btn{align-self:flex-start;margin-top:auto;background:var(--ink);color:var(--bg);border-color:var(--ink);height:52px;font-size:16px}
+.os.me a.btn{background:var(--g);border-color:var(--g);color:#fff}
+.note{margin-top:22px;font-size:14px;color:var(--mute)}
+footer{padding:36px 0 50px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:860px){.top{grid-template-columns:1fr;gap:10px;padding-top:36px}.intro{padding-bottom:20px}.phones{height:360px}.phone{width:min(44vw,180px);border-width:6px}.phone.a{height:340px;transform:rotate(-4deg) translateX(14px)}.phone.b{height:300px;transform:rotate(5deg) translateX(-14px)}.gal{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gal figure{scroll-snap-align:start}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav"><a class="brand" href="./"><img src="icon-192.png" alt="">Bütçem</a><a class="alt" href="masaustu.html">Masaüstü sürümü →</a></nav>
+    <div class="top">
+      <div class="intro">
+        <span class="kicker">Telefon uygulaması</span>
+        <h1>Bütçeniz cebinizde.</h1>
+        <p class="lead">Harcamanızı anında kaydedin, ödeme gününü kaçırmayın. Ücretsiz, üyelik yok, internetsiz çalışır; verileriniz yalnızca telefonunuzda kalır.</p>
+        <div class="cta">
+          <a class="btn primary" id="main" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Android.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span id="mainTxt">Android için indir</span></a>
+          <a class="btn sec" href="#indir">Kurulum adımları</a>
+        </div>
+        <div class="meta" id="mainMeta">Android 7 ve üstü · 5 MB · ücretsiz</div>
+        <div class="qr"><img src="ekran/telefon-qr.svg" alt="Bu sayfanın QR kodu"><div><b>Telefonunuzla okutun</b><span>Kamerayı QR koda tutun, bu sayfa telefonunuzda açılsın.</span></div></div>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone b"><img src="ekran/telefon-rapor.webp" width="600" height="1221" alt=""></div>
+        <div class="phone a"><img src="ekran/telefon-ozet.webp" width="600" height="1221" alt=""></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Neler yapabilirsiniz?</h2>
+    <p class="sub">Telefona göre tasarlandı: sekmeler altta, büyük düğmeler, tek elle kullanım.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><b>Ödeme hatırlatmaları</b><p>Kira, fatura, kredi taksiti ve kart son ödeme günü yaklaşınca bildirim gelir.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div><b>Saniyede kayıt</b><p>Alttaki + düğmesine dokunun, tutarı yazın, kaydedin. Döviz ve taksitli alışveriş de olur.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><b>Rapor ve WhatsApp</b><p>Aylık raporunuzu görün, tek dokunuşla WhatsApp’tan paylaşın.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><b>PIN ile kilit</b><p>Uygulama açılırken PIN sorulsun; telefonunuzu eline alan bütçenizi görmesin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Ekranlar</h2>
+    <p class="sub">Özet, işlemler, rapor ve yeni işlem ekranı.</p>
+    <div class="gal">
+      <figure><a href="ekran/telefon-ozet.webp" target="_blank"><img src="ekran/telefon-ozet.webp" width="600" height="1221" loading="lazy" alt="Özet ekranı: bakiye ve bekleyen ödemeler"></a><figcaption>Özet</figcaption></figure>
+      <figure><a href="ekran/telefon-islemler.webp" target="_blank"><img src="ekran/telefon-islemler.webp" width="600" height="1221" loading="lazy" alt="İşlemler ekranı"></a><figcaption>İşlemler</figcaption></figure>
+      <figure><a href="ekran/telefon-rapor.webp" target="_blank"><img src="ekran/telefon-rapor.webp" width="600" height="1221" loading="lazy" alt="Rapor ekranı"></a><figcaption>Rapor</figcaption></figure>
+      <figure><a href="ekran/telefon-yeni-islem.webp" target="_blank"><img src="ekran/telefon-yeni-islem.webp" width="600" height="1221" loading="lazy" alt="Yeni işlem ekranı"></a><figcaption>Yeni işlem</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="indir">
+  <div class="wrap">
+    <h2>Kurulum</h2>
+    <p class="sub">Uygulama Play Store ve App Store dışında dağıtıldığı için kurulum birkaç adım sürer. Bir kere yapmanız yeterli.</p>
+    <div class="oss">
+      <div class="os" data-os="android">
+        <h3>Android</h3>
+        <p>Android 7 ve üstü · 5 MB</p>
+        <ol>
+          <li><b>Android için indir</b>’e dokunun, indirme bitince dosyayı açın.</li>
+          <li>“İle aç” sorulursa <b>Paket yükleyici</b>’yi seçin.</li>
+          <li>“Bu kaynaktan izin verilmiyor” derse <b>Ayarlar → Bu kaynaktan izin ver</b>’i açıp geri dönün.</li>
+          <li><b>Yükle</b>’ye dokunun. Play Protect uyarısı çıkarsa <b>Yine de yükle</b>.</li>
+          <li>Uygulama bildirim izni isterse izin verin; hatırlatmalar böyle gelir.</li>
+        </ol>
+        <div class="tip"><b>Samsung telefonlarda:</b> kurulum hiç başlamıyorsa <b>Ayarlar → Güvenlik ve gizlilik → Otomatik Engelleyici</b>’yi kapatın, kurduktan sonra yeniden açabilirsiniz.</div>
+        <a class="btn" href="https://github.com/ymmayhanyilmaz-svg/butcem/releases/latest/download/Butcem-Android.apk">Android için indir</a>
+      </div>
+      <div class="os" data-os="ios">
+        <h3>iPhone ve iPad</h3>
+        <p>Safari ile · indirme gerekmez</p>
+        <ol>
+          <li>Aşağıdaki düğmeyle uygulamayı <b>Safari</b>’de açın.</li>
+          <li>Alttaki <b>Paylaş</b> düğmesine dokunun (kare ve yukarı ok).</li>
+          <li><b>Ana Ekrana Ekle</b> → <b>Ekle</b>.</li>
+          <li>Ana ekrandaki <b>Bütçem</b> simgesinden açın; uygulama gibi tam ekran çalışır.</li>
+        </ol>
+        <div class="tip">Apple, App Store dışından uygulama kurulmasına izin vermediği için iPhone’da bu yol kullanılır. Bildirimler iPhone’da yalnızca uygulama açıkken gelir.</div>
+        <a class="btn" href="./">Safari’de aç</a>
+      </div>
+    </div>
+    <p class="note">Başka bir cihazdaki verilerinizi taşımak için: eski cihazda <b>Plan → Verileriniz → Yedeği indir</b>, telefonda <b>Yedek yükle</b>.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Bütçem · ücretsiz bütçe takibi</span><span><a href="masaustu.html">Masaüstü sürümü</a> · <a href="./">Tarayıcıda kullan</a></span></div></footer>
+
+<script>
+const u=navigator.userAgent,os=/android/i.test(u)?"android":/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1)?"ios":"";
+const card=document.querySelector('[data-os="'+os+'"]');
+if(card){card.classList.add("me");card.querySelector("h3").insertAdjacentHTML("beforeend",'<span class="tag">Sizin telefonunuz</span>');card.parentNode.prepend(card)}
+if(os==="ios"){const m=document.getElementById("main");m.href="./";document.getElementById("mainTxt").textContent="Safari’de aç";document.getElementById("mainMeta").textContent="Sonra Paylaş → Ana Ekrana Ekle · ücretsiz"}
+else if(!os){document.body.classList.add("desk");document.getElementById("mainMeta").textContent="Android 7 ve üstü · 5 MB · iPhone için kurulum adımlarına bakın"}
+</script>
+</body>
+</html>
