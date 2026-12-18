@@ -34,6 +34,8 @@ def _ld(m):
 s = re.sub(r"--([\w-]+):light-dark\(([^,()]+),([^()]+)\)", _ld, s)
 assert "light-dark(" not in s, "light-dark kaldı"
 s = s.replace("</style>", "@media (prefers-color-scheme:dark){:root{" + ";".join(dark) + "}}\n</style>", 1)
+# CSS inset kısaltması (Chrome 87+) -> top/right/bottom/left
+s = re.sub(r"(?<![\w-])inset:0(?=[;}])", "top:0;right:0;bottom:0;left:0", s)
 # 2) Ana betiği eski JavaScript sözdizimine çevir (?. ?? vb.)
 import subprocess
 i = s.index("<script>\n{")

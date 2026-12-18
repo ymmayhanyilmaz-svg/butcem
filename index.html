@@ -286,6 +286,7 @@ html.locked .app,html.locked nav.tabs,html.locked .sheet,html.locked .toast{disp
 .lkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .lkrow select{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
 </style>
+<script>/* eski tarayıcılar için küçük eklemeler */(function(){function at(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]}if(!Array.prototype.at)Object.defineProperty(Array.prototype,"at",{value:at,writable:true,configurable:true});if(!String.prototype.at)Object.defineProperty(String.prototype,"at",{value:at,writable:true,configurable:true});if(window.HTMLFormElement&&!HTMLFormElement.prototype.requestSubmit)HTMLFormElement.prototype.requestSubmit=function(){var b=document.createElement("button");b.type="submit";b.hidden=true;this.appendChild(b);b.click();this.removeChild(b)}})()</script>
 <script>try{if(localStorage.getItem("butcem.lock"))document.documentElement.classList.add("locked")}catch(e){}</script>
 </head>
 <body>
@@ -655,7 +656,7 @@ const LS="butcem.v1";
 const APP=window.BUTCEM_APP||""; // "desktop" | "android" | "" (web)
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",maximumFractionDigits:n%1?2:0}).format(n);
+const fmt=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",minimumFractionDigits:n%1?2:0,maximumFractionDigits:n%1?2:0}).format(n);
 const pad=n=>String(n).padStart(2,"0");
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 const ym=d=>d.slice(0,7);
