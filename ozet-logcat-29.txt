@@ -1,0 +1,234 @@
+E/WellbeingModel( 2556): Failed to register content observer for content://com.google.android.apps.wellbeing.api/actions: java.lang.SecurityException: Failed to find provider com.google.android.apps.wellbeing.api for user 0; expected to find a valid ContentProvider for this authority
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+E/ThreadChecker( 2868): java.lang.IllegalStateException: Current thread does not allow interface com.google.common.m.b.e
+D/AndroidRuntime( 3065): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 3065): Using default boot image
+I/AndroidRuntime( 3065): Leaving lock profiling enabled
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+I/FirebaseCrash( 2899): FirebaseCrash reporting initialized blf@89eab0b
+W/ModernMediaScanner( 2949): Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+W/ModernMediaScanner( 2949): Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+D/AndroidRuntime( 3065): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 3065): Shutting down VM
+I/AndroidRuntime( 3065): NOTE: attach of thread 'Binder:3065_2' failed
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+I/netd    ( 1665): networkAddInterface(100, "wlan0") -> ServiceSpecificException(64, "Machine is not on the network") <0.04ms>
+E/ConnectivityService( 1911): Exception adding interface: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    ( 1665): networkAddRoute(100, "wlan0", "fe80::/64", "") -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+I/netd    ( 1665): networkAddRoute(100, "wlan0", "10.0.2.0/24", "") -> ServiceSpecificException(64, "Machine is not on the network") <0.04ms>
+E/ConnectivityService( 1911): Exception in addRoute for non-gateway: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    ( 1665): networkAddRoute(100, "wlan0", "0.0.0.0/0", "10.0.2.2") -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+E/ConnectivityService( 1911): Exception in addRoute for gateway: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+I/netd    ( 1665): setResolverConfiguration() -> ServiceSpecificException(64, "Machine is not on the network") <0.11ms>
+E/DnsManager( 1911): Error setting DNS configuration: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+E/CarrierConfigLoader( 2395): java.io.FileNotFoundException: /data/user_de/0/com.android.phone/files/carrierconfig-com.android.carrierconfig-89014103211118510720-1.xml: open failed: ENOENT (No such file or directory)
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+W/BestClock( 1911): java.time.DateTimeException: Missing NTP fix
+I/GsaNativeCrashHandler( 2868): Loaded shared library: nativecrashreporter
+V/BackupManagerService( 1911): restoreAtInstall pkg=tr.butcem.app token=1 restoreSet=0
+E/BackupHelper( 2100): java.io.FileNotFoundException: /data/user_de/0/com.google.android.permissioncontroller/files/delayed_restore_permissions.xml: open failed: ENOENT (No such file or directory)
+E/BackupHelper( 2100): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/PhenotypeIme( 2510): java.util.concurrent.TimeoutException: Timed out waiting for Task
+D/AndroidRuntime( 3527): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 3527): Using default boot image
+I/AndroidRuntime( 3527): Leaving lock profiling enabled
+D/AndroidRuntime( 3527): Calling main entry com.android.commands.monkey.Monkey
+W/Monkey  ( 3527): args: [-p, tr.butcem.app, -c, android.intent.category.LAUNCHER, 1]
+W/Monkey  ( 3527):  arg: "tr.butcem.app"
+W/Monkey  ( 3527): data="tr.butcem.app"
+W/BroadcastQueue( 1911): Skipping deliver [background] BroadcastRecord{2f01269 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{c0a04ee 3527 (unknown name)/2000/u-1 remote:70d1a66}: process gone or crashing
+I/ActivityTaskManager( 1911): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tr.butcem.app/.MainActivity} from uid 2000
+I/ActivityManager( 1911): Start proc 3694:tr.butcem.app/u0a146 for activity {tr.butcem.app/tr.butcem.app.MainActivity}
+I/AndroidRuntime( 3527): VM exiting with result code 0.
+I/tr.butcem.app( 3694): Late-enabling -Xcheck:jni
+E/tr.butcem.app( 3694): Unknown bits set in runtime_flags: 0x8000
+W/tr.butcem.app( 3694): Unexpected CPU variant for X86 using defaults: x86_64
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/AsyncOperation( 2061): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+D/FirebaseApp( 3590): com.google.firebase.crash.FirebaseCrash is not linked. Skipping initialization.
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (greylist, reflection, allowed)
+I/tr.butcem.app( 3694): The ClassLoaderContext is a special shared library.
+I/tr.butcem.app( 3694): The ClassLoaderContext is a special shared library.
+W/RcsProvisioning( 3579): java.io.FileNotFoundException: /data/user/0/com.google.android.ims/files/hvconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3579): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/SQLiteDatabase( 2949): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+I/chromium( 3694): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+I/ActivityManager( 1911): Start proc 3836:com.google.android.webview:webview_service/u0a130 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+I/cr_BrowserStartup( 3694): Initializing chromium process, singleProcess=false
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/content/Context;->bindServiceAsUser(Landroid/content/Intent;Landroid/content/ServiceConnection;ILandroid/os/Handler;Landroid/os/UserHandle;)Z (greylist, reflection, allowed)
+I/ActivityManager( 1911): Start proc 3851:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0ai9000 for  {tr.butcem.app/org.chromium.content.app.SandboxedProcessService0}
+E/chromium( 3694): [ERROR:filesystem_posix.cc(89)] stat /data/user/0/tr.butcem.app/cache/WebView/Crashpad: No such file or directory (2)
+E/chromium( 3694): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/tr.butcem.app/cache/WebView/Crashpad: No such file or directory (2)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker;-><init>(Landroid/content/Context;I)V (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker;->logEvent(Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;)V (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionStarted(I)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(II)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(IILandroid/view/textclassifier/TextClassification;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(IILandroid/view/textclassifier/TextSelection;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(III)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(IIILandroid/view/textclassifier/TextClassification;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (greylist, reflection, allowed)
+D/Capacitor( 3694): Starting BridgeActivity
+D/Capacitor( 3694): Registering plugin instance: CapacitorCookies
+D/Capacitor( 3694): Registering plugin instance: WebView
+D/Capacitor( 3694): Registering plugin instance: CapacitorHttp
+D/Capacitor( 3694): Registering plugin instance: Filesystem
+D/Capacitor( 3694): Registering plugin instance: LocalNotifications
+D/Capacitor( 3694): Registering plugin instance: Share
+W/Capacitor( 3694): Unable to read file at path public/plugins
+D/Capacitor( 3694): Loading app at https://localhost
+I/chromium( 3851): [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+I/NearbyDiscovery( 2061): java.util.concurrent.TimeoutException: Timed out waiting for Task
+D/Capacitor/LN( 3694): LocalNotification received: null
+D/Capacitor/LN( 3694): Activity started without notification attached
+D/Capacitor( 3694): Handling local request: https://localhost/
+D/Capacitor( 3694): App started
+D/Capacitor( 3694): App resumed
+W/RenderThread( 3694): type=1400 audit(0.0:28): avc: denied { write } for name="property_service" dev="tmpfs" ino=855 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=tr.butcem.app
+W/BugleDataModel( 3590): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{7d46b8f u0a131 TRNB idle procs:1 seq(0,0,0)}
+W/tr.butcem.app( 3694): Accessing hidden method Landroid/view/View;->getViewRootImpl()Landroid/view/ViewRootImpl; (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden field Landroid/view/View$AttachInfo;->mVisibleInsets:Landroid/graphics/Rect; (greylist, reflection, allowed)
+W/tr.butcem.app( 3694): Accessing hidden field Landroid/view/ViewRootImpl;->mAttachInfo:Landroid/view/View$AttachInfo; (greylist, reflection, allowed)
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/BugleDataModel( 3590): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{7d46b8f u0a131 TRNB idle procs:1 seq(0,0,0)}
+I/tr.butcem.app( 3694): Background young concurrent copying GC freed 76290(6821KB) AllocSpace objects, 39(5572KB) LOS objects, 70% free, 2608KB/8752KB, paused 555us total 212.167ms
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/GCM     ( 2061): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+W/GCM     ( 2061): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+I/FirebaseCrash( 2899): Sending crashes
+W/BugleRcs( 3590): RcsAvailability: exception while detecting if Fi device
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/ChromeSync( 2265): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+I/FontLog ( 2265): Package tr.butcem.app has no metadata [CONTEXT service_id=132 ]
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+D/Capacitor( 3694): Handling local request: https://localhost/fonts.css
+D/Capacitor( 3694): Handling local request: https://localhost/cap.js
+E/PhenotypeFlagCommitter( 3742): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/PhenotypeIme( 2510): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/RcsProvisioning( 3579): java.io.FileNotFoundException: /data/user/0/com.google.android.ims/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3579): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/ChromeSync( 2265): [Persistence,AffiliationManager] One of affiliation or grouping data for android://hz3SCbcOIdalGuvVynYWCGFGv76CT4ww2Hp7Olc6YUjNu9jXpm3YVLjuBFO7veTVwgDbrl7vLm8YQGvAjAzAcw==@tr.butcem.app/ was not found. Marking affiliation data as stale...
+D/Capacitor( 3694): Handling local request: https://localhost/fonts/ecea81d5b4.woff2
+D/Capacitor( 3694): Handling local request: https://localhost/fonts/8143a9d7a4.woff2
+D/Capacitor( 3694): Handling local request: https://localhost/fonts/e3f2b0fb10.woff2
+I/NearbyDiscovery( 2061): java.util.concurrent.TimeoutException: Timed out waiting for Task
+D/Capacitor( 3694): Handling local request: https://localhost/fonts/611be241a4.woff2
+I/chatty  ( 3694): uid=10146(tr.butcem.app) Chrome_InProcGp identical 2 lines
+V/Capacitor/Plugin( 3694): To native (Capacitor plugin): callbackId: 11932291, pluginId: LocalNotifications, methodName: checkPermissions
+V/Capacitor( 3694): callback: 11932291, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+I/NearbyDiscovery( 2061): java.util.concurrent.TimeoutException: Timed out waiting for Task
+D/Capacitor( 3694): Handling local request: https://localhost/icon-192.png
+I/ActivityTaskManager( 1911): Displayed tr.butcem.app/.MainActivity: +2s420ms
+W/BugleDataModel( 3590): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{7d46b8f u0a131 TRNB idle procs:1 seq(0,0,0)}
+W/BugleDataModel( 3590): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{7d46b8f u0a131 TRNB idle procs:1 seq(0,0,0)}
+I/NearbyDiscovery( 2061): java.util.concurrent.TimeoutException: Timed out waiting for Task
+D/ProfileInstaller( 3694): Installing profile for tr.butcem.app
+E/FirebaseInstanceId( 4101): Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+E/Bugle   ( 3590): java.io.IOException: AUTHENTICATION_FAILED
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.google.android.apps.enterprise.dmagent/.AppUpdateReceiver
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+W/BroadcastQueue( 1911): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tr.butcem.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+W/FastPrintWriter( 1911): java.io.IOException: write failed: EPIPE (Broken pipe)
+W/FastPrintWriter( 1911): Caused by: android.system.ErrnoException: write failed: EPIPE (Broken pipe)
+W/BugleDataModel( 3590): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{7d46b8f u0a131 TRNB idle procs:1 seq(0,0,0)}
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/MessageQueue( 2061): java.lang.IllegalStateException: Handler (aekz) {c32f120} sending message to a Handler on a dead thread
+W/FontLog ( 2265): java.util.concurrent.TimeoutException: Waited 10000 milliseconds (plus 3 milliseconds, 300380 nanoseconds delay) for bsha@7e4c0c[status=PENDING]
+E/AsyncOperation( 2061): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/FontLog ( 2265): java.util.concurrent.TimeoutException: Waited 10000 milliseconds (plus 218060 nanoseconds delay) for bsha@a9a33d7[status=PENDING]
+E/Bugle   ( 3590): java.lang.RuntimeException: fetchFonts result is not OK. (2)
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/PhenotypeToGsaConfigs( 2868): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/aorl    ( 2061): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/AsyncOperation( 2061): OperationException[Status{statusCode=Stale snapshot (change count changed - expected 1  but was 0), resolution=null}]
+W/PhenotypeToGsaConfigs( 2868): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+W/ConnectionTracker( 4101): Exception thrown while unbinding
+W/ConnectionTracker( 4101): java.lang.IllegalArgumentException: Service not registered: tel@d64443c
+V/SettingsProvider( 1911): Notifying for 0: content://settings/secure/dropbox:data_app_crash
+W/BugleDataModel( 3590): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{7d46b8f u0a131 TRNB idle procs:2 seq(0,0,0)}
+W/BugleDataModel( 3590): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{7d46b8f u0a131 TRNB idle procs:2 seq(0,0,0)}
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2061): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/ActivityManager( 1911): Scheduling restart of crashed service com.google.android.gm/.job.GmailInitialSetupJob$GmailInitialSetupJobService in 1000ms
+I/ActivityManager( 1911): Start proc 5125:com.android.chrome/u0a133 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+E/Bugle   ( 3590): java.lang.NullPointerException
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/FontLog ( 2265): java.util.concurrent.TimeoutException: Waited 10000 milliseconds (plus 442710 nanoseconds delay) for bsha@89776e2[status=PENDING]
+W/RcsProvisioning( 3590): java.io.FileNotFoundException: /data/user/0/com.google.android.apps.messaging/files/rcsconfig: open failed: ENOENT (No such file or directory)
+W/RcsProvisioning( 3590): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/aorl    ( 2061): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/PhenotypeFlagCommitter( 5086): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/MDM     ( 2265): java.lang.reflect.InvocationTargetException
+W/MDM     ( 2265): Caused by: java.lang.SecurityException: Neither user 10117 nor current process has android.permission.MANAGE_DEVICE_ADMINS.
+W/MDM     ( 2265): 	at android.os.Parcel.createException(Parcel.java:2071)
+W/MDM     ( 2265): 	at android.os.Parcel.readException(Parcel.java:2039)
+W/MDM     ( 2265): 	at android.os.Parcel.readException(Parcel.java:1987)
+W/MDM     ( 2265): Caused by: android.os.RemoteException: Remote stack trace:
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/aorl    ( 2061): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 2265): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/constellation( 2265): Exception: 
+E/PhenotypeFlagCommitter( 5434): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/bsfg    ( 2061): RuntimeException while executing runnable bsfs{jda@1e02e25} with executor MoreExecutors.directExecutor()
+E/bsfg    ( 2061): java.lang.NullPointerException: Attempt to get length of null array
+E/PhenotypeFlagCommitter( 4500): java.util.concurrent.TimeoutException: Timed out waiting for Task
+I/Bugle   ( 5770): bugle_enable_primes_crash_metrics: true

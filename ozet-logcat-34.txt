@@ -1,0 +1,400 @@
+D/AndroidRuntime( 2247): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 2247): Using default boot image
+I/AndroidRuntime( 2247): Leaving lock profiling enabled
+D/nativeloader( 2247): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+E/BackupHelper(  838): java.io.FileNotFoundException: /data/user_de/0/com.google.android.permissioncontroller/files/delayed_restore_permissions.xml: open failed: ENOENT (No such file or directory)
+E/BackupHelper(  838): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+D/AndroidRuntime( 2247): Calling main entry com.android.commands.monkey.Monkey
+W/Monkey  ( 2247): args: [-p, tr.butcem.app, -c, android.intent.category.LAUNCHER, 1]
+W/Monkey  ( 2247):  arg: "tr.butcem.app"
+W/Monkey  ( 2247): data="tr.butcem.app"
+V/SplashScreenExceptionList(  521): SplashScreen checking exception for package tr.butcem.app (target sdk:34) -> false
+I/ActivityTaskManager(  521): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=tr.butcem.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+I/ActivityManager(  521): Start proc 2345:tr.butcem.app/u0a192 for next-top-activity {tr.butcem.app/tr.butcem.app.MainActivity}
+I/AndroidRuntime( 2247): VM exiting with result code 0.
+D/CoreBackPreview(  521): Window{f456d1 u0 Splash Screen tr.butcem.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c50832a, mPriority=0, mIsAnimationCallback=false}
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+I/SdkSandboxManager(  521): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='tr.butcem.app, mAppProcessToken='null'}
+I/AiAiAdaptiveAudio( 1636): AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+I/tr.butcem.app( 2345): Late-enabling -Xcheck:jni
+I/tr.butcem.app( 2345): Using CollectorTypeCC GC.
+W/tr.butcem.app( 2345): Unexpected CPU variant for x86: x86_64.
+W/tr.butcem.app( 2345): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+W/ziparchive( 2345): Unable to open '/data/app/~~Mb2_GxzYqdSb00hEJsLATQ==/tr.butcem.app-mmx7zl_qLuSxUHjEht2hZA==/base.dm': No such file or directory
+W/ziparchive( 2345): Unable to open '/data/app/~~Mb2_GxzYqdSb00hEJsLATQ==/tr.butcem.app-mmx7zl_qLuSxUHjEht2hZA==/base.dm': No such file or directory
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+V/WindowManager(  521):     info={id=5 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{3686019 Task{d94829 #8 type=standard A=10192:tr.butcem.app}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0x9a530df sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{d0eb8de Task{e4213de #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0x9399f66 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+D/nativeloader( 2345): Configuring clns-6 for other apk /data/app/~~Mb2_GxzYqdSb00hEJsLATQ==/tr.butcem.app-mmx7zl_qLuSxUHjEht2hZA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~Mb2_GxzYqdSb00hEJsLATQ==/tr.butcem.app-mmx7zl_qLuSxUHjEht2hZA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/tr.butcem.app
+V/GraphicsEnvironment( 2345): ANGLE GameManagerService for tr.butcem.app: false
+V/GraphicsEnvironment( 2345): tr.butcem.app is not listed in per-application setting
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/chromium( 1853): [1219/152852.176054:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+W/AsyncOperation( 1414): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/ModernMediaScanner( 1620): Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+W/tr.butcem.app( 2345): Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+W/tr.butcem.app( 2345): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+E/tr.butcem.app( 2345): Failed to open APK '/data/resource-cache/com.android.systemui-neutral-aoc9.frro': Invalid file
+E/tr.butcem.app( 2345): Failed to open APK '/data/resource-cache/com.android.systemui-accent-UHEK.frro': Invalid file
+E/tr.butcem.app( 2345): Failed to open APK '/data/resource-cache/com.android.systemui-dynamic-OuTI.frro': Invalid file
+W/tr.butcem.app( 2345): Entry not found
+W/ModernMediaScanner( 1620): Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{42decf com.android.cts.priv.ctsshim/10173} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{f76205c com.google.android.youtube/10140} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{64fff65 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{cfeb43a com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{23898eb com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{172e648 com.google.android.onetimeinitializer/10126} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3c62ce1 com.google.android.ext.shared/10101} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{413da06 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{f85d8c7 com.android.virtualmachine.res/10171} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{4f41ef4 com.google.android.federatedcompute/10188} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{217b61d com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{5039092 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b7d3a63 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{7ae3660 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{7fe9719 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{fc623de com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1ff19bf com.android.htmlviewer/10115} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c30588c com.google.android.health.connect.backuprestore/10177} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3d88bd5 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{98c9fea com.google.android.apps.messaging/10130} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{29592db com.google.android.soundpicker/10136} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{cd07178 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{2231051 com.google.android.configupdater/10129} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{78cd0b6 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{15081b7 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1572d24 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{fb7608d com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a8d4242 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{9618253 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{36bf790 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3c67889 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{731408e com.google.android.overlay.googlewebview/10049} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{d77f0af com.google.android.hotspot2.osulogin/10184} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{dc0fcbc com.android.simappdialog/10111} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{d951445 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{704d79a com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1dce8cb com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1ff28a8 com.android.camera2/10145} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1f7afc1 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{e48d366 com.google.android.deskclock/10152} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c4f46a7 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1722754 com.google.android.as/10125} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{48e86fd com.google.android.gm/10142} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{27ebff2 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{59fa643 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{47464c0 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8c195f9 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{db4e93e com.android.systemui.emulation.pixel_6/10074} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{90c639f com.android.systemui.emulation.pixel_7/10072} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c9b0cec com.android.systemui.emulation.pixel_8/10070} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{67c98b5 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a925b4a com.android.printspooler/10104} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{d5d9abb com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{da20bd8 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{eab0b31 com.android.dreams.basic/10103} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{522e216 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3c12797 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{9180d84 com.google.android.as.oss/10122} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b74296d com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c6309a2 com.google.android.devicelockcontroller/10185} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{866a633 com.google.android.dialer/10128} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8ca7df0 com.android.internal.emulation.pixel_3/10046} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{836ef69 com.android.internal.emulation.pixel_4/10060} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8c1dee com.android.internal.emulation.pixel_5/10012} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{db728f com.android.internal.emulation.pixel_6/10038} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3f1891c com.android.internal.emulation.pixel_7/10067} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{d461925 com.android.internal.emulation.pixel_8/10039} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a202afa com.google.android.captiveportallogin/10114} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{426a8ab com.android.musicfx/10088} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b1c1b08 com.google.android.apps.docs/10153} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{7e34dde com.google.android.apps.maps/10155} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b6422a1 com.google.android.modulemetadata/10146} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{5b5fcc6 com.google.android.markup/10135} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8a52487 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{6dbdfb4 com.google.android.rkpdapp/10170} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{2ff47dd com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{851f52 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3a58223 com.google.android.overlay.googleconfig/10055} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{5314320 com.android.chrome/10150} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{32d84d9 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1b1de9e com.google.android.apps.customization.pixel/10144} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{6c41d7f com.google.android.tag/10082} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1b7714c com.google.android.overlay.permissioncontroller/10003} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c689595 com.google.android.partnersetup/10124} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c5946aa com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{4905638 com.google.android.apps.nexuslauncher/10168} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{309f611 com.google.android.nearby.halfsheet/10187} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{65d2376 com.android.theme.font.notoserifsource/10066} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{9ba3d77 com.google.android.safetycenter.resources/10178} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{4109de4 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{d86e24d com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{ff00102 com.google.android.connectivity.resources/10186} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{30b3a13 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{52bb450 com.google.android.feedback/10162} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a6c5649 com.google.android.printservice.recommendation/10109} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{7e12b4e com.google.android.apps.photos/10139} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{ec21a92 com.google.android.calendar/10149} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{265646f com.google.android.documentsui/10098} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{69fc57c com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a1b0e05 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8a8ae5a com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{88dd88b com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{2e1bd68 com.google.mainline.telemetry/10151} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8438581 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a335626 com.android.providers.partnerbookmarks/10100} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{37f7267 com.android.wallpaper.livepicker/10090} BLOCKED
+W/tr.butcem.app( 2345): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+W/tr.butcem.app( 2345): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+W/tr.butcem.app( 2345): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+W/tr.butcem.app( 2345): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+W/tr.butcem.app( 2345): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{e9503fe com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{11e475f com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{61d85ac com.google.mainline.adservices/10137} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8548275 com.android.imsserviceentitlement/10117} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{663b1dc com.google.android.healthconnect.controller/10176} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a8a786b com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b680fc8 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{ccdd861 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+W/ConfigFileUtils( 1461): Failed to read asset ChimeraModuleSetList.pb: java.io.FileNotFoundException: ChimeraModuleSetList.pb
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{798df86 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b8c9a9c com.android.bookmarkprovider/10113} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{316c488 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{9c34e21 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{87c8246 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{4d8fc07 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{197a134 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{2e5ab5d com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{cee7cd2 com.google.android.settings.intelligence/10118} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{989f8fd com.google.android.projection.gearhead/10123} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{7ff51a3 com.google.android.uwb.resources/10180} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{a4a49f2 com.android.cts.ctsshim/10174} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{5e0d42a com.google.android.wifi.resources/10182} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3db521b com.google.android.wifi.dialog/10183} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3485fb8 com.google.android.apps.wallpaper/10159} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{34b0191 com.google.android.odad/10121} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{89008f6 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c52f4f7 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{3ffbf64 com.google.android.apps.youtube.music/10156} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b8d25cd com.android.bluetoothmidiservice/10108} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{62bbe82 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{f37e993 com.google.android.cellbroadcastreceiver/10172} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{eab6dd0 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{95351c9 android.auto_generated_rro_product__/10069} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{5db40ce com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{96d8bef com.google.android.inputmethod.latin/10143} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{8b0f80b android.auto_generated_rro_vendor__/10075} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{26f26e8 com.google.android.apps.restore/10120} BLOCKED
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+E/SystemServiceRegistry(  985): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+I/cr_VariationsUtils( 2345): Failed reading seed file "/data/user/0/tr.butcem.app/app_webview/variations_seed_new"
+I/cr_VariationsUtils( 2345): Failed reading seed file "/data/user/0/tr.butcem.app/app_webview/variations_seed"
+I/ActivityManager(  521): Start proc 2577:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+D/CarrierSvcBindHelper( 1050): onPackageAdded: tr.butcem.app
+E/MendelPackageState( 1847): java.lang.IllegalArgumentException
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/ActivityManager(  521): Start proc 2648:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {tr.butcem.app/org.chromium.content.app.SandboxedProcessService0:0}
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+I/netd    (  335): networkAddInterface(100, eth0) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+W/ConnectivityService(  521): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(100, RouteInfoParcel{destination: 10.0.2.0/24, ifName: eth0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(100, RouteInfoParcel{destination: 0.0.0.0/0, ifName: eth0, nextHop: 10.0.2.2, mtu: 1500}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/AsyncOperation( 1414): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+I/SafetyLabelChangedBroadcastReceiver(  838): received broadcast packageName: tr.butcem.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+I/A       ( 1847): Loaded shared library: nativecrashreporter
+W/AsyncOperation( 1414): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+W/chromium( 2345): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+I/VoiceDataManager( 2519): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+I/VoiceDataManager( 2519): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+E/WifiStaIfaceAidlImpl(  521): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+I/ActivityManager(  521): Start proc 2820:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+E/FirebaseInstanceId( 1853): java.util.concurrent.ExecutionException: alxt: Firebase Installations Service is unavailable. Please try again later.
+I/cr_WebViewApkApp( 2648): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+D/Capacitor( 2345): Starting BridgeActivity
+D/Capacitor( 2345): Registering plugin instance: CapacitorCookies
+D/Capacitor( 2345): Registering plugin instance: WebView
+D/Capacitor( 2345): Registering plugin instance: CapacitorHttp
+D/Capacitor( 2345): Registering plugin instance: Filesystem
+D/Capacitor( 2345): Registering plugin instance: LocalNotifications
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+D/Capacitor( 2345): Registering plugin instance: Share
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/Capacitor( 2345): Unable to read file at path public/plugins
+D/Capacitor( 2345): Loading app at https://localhost
+D/ImsResolver( 1050): maybeAddedImsService, packageName: tr.butcem.app
+D/Capacitor/LN( 2345): LocalNotification received: null
+D/Capacitor/LN( 2345): Activity started without notification attached
+I/netd    (  335): networkAddInterface(101, wlan0) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+W/ConnectivityService(  521): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(101, RouteInfoParcel{destination: fe80::/64, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+D/Capacitor( 2345): App started
+D/Capacitor( 2345): App resumed
+D/Capacitor( 2345): Handling local request: https://localhost/
+D/CarrierSvcBindHelper( 1050): onPackageModified: tr.butcem.app
+I/netd    (  335): networkAddRouteParcel(101, RouteInfoParcel{destination: 10.0.2.0/24, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(101, RouteInfoParcel{destination: 0.0.0.0/0, ifName: wlan0, nextHop: 10.0.2.2, mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+D/CoreBackPreview(  521): Window{4360be u0 tr.butcem.app/tr.butcem.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@87fbdda, mPriority=0, mIsAnimationCallback=false}
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b1fd1eb com.google.android.youtube/10140} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{5442b48 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{1722754 com.google.android.as/10125} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{4e68de1 com.google.android.gm/10142} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c6309a2 com.google.android.devicelockcontroller/10185} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{26b2706 com.google.android.contacts/10154} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{c689595 com.google.android.partnersetup/10124} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{227a1c7 com.google.android.apps.youtube.music/10156} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{f37e993 com.google.android.cellbroadcastreceiver/10172} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{96d8bef com.google.android.inputmethod.latin/10143} BLOCKED
+D/Capacitor( 2345): Handling local request: https://localhost/fonts.css
+D/Capacitor( 2345): Handling local request: https://localhost/cap.js
+D/ImsResolver( 1050): maybeAddedImsService, packageName: tr.butcem.app
+E/AwarenessRouterSyncMgr( 1780): Exception while syncing fences
+E/AwarenessRouterSyncMgr( 1780): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+E/AwarenessRouterSyncMgr( 1780): Caused by: java.lang.IllegalStateException: Account associated with identity was null
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+I/ActivityManager(  521): Start proc 2973:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/ziparchive(  521): Unable to open '/data/app/~~Mb2_GxzYqdSb00hEJsLATQ==/tr.butcem.app-mmx7zl_qLuSxUHjEht2hZA==/base.dm': No such file or directory
+I/ActivityTaskManager(  521): Displayed tr.butcem.app/.MainActivity for user 0: +4s455ms
+W/InputManager-JNI(  521): Input channel object 'f456d1 Splash Screen tr.butcem.app (client)' was disposed without first being removed with the input manager!
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/netd    (  335): networkAddRouteParcel(101, RouteInfoParcel{destination: fec0::/64, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+I/netd    (  335): networkAddRouteParcel(101, RouteInfoParcel{destination: ::/0, ifName: wlan0, nextHop: fe80::2, mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+W/SnapshotHandler( 1639): java.io.FileNotFoundException: /data/user_de/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.performance.primes#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+W/SnapshotHandler( 1639): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/WifiStaIfaceAidlImpl(  521): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+V/DynamiteModule( 1847): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+I/org.webrtc.Logging( 2467): CrashStartupListener: Checking conference crashes for 0 account(s).
+W/ChimeraSrvcProxy( 1414): Failed to read the buffer size file. Using default NullBinder reply size. java.io.FileNotFoundException: /data/user_de/0/com.google.android.gms/files/binder_buffer_size.txt: open failed: ENOENT (No such file or directory)
+I/ChimeraSrvcProxy( 1414): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+E/WifiStaIfaceAidlImpl(  521): stopRssiMonitoring failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+I/ImeTracker(  521): tr.butcem.app:84147e7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  521): tr.butcem.app:84147e7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1539): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=tr.butcem.app fieldId=0 fieldName=null extras=null}, false)
+W/SnapshotHandler( 1639): java.io.FileNotFoundException: /data/user/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+W/SnapshotHandler( 1639): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/ChimeraSrvcProxy( 1414): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/tr.butcem.app( 2345): Long monitor contention with owner ThreadPoolForeg (2645) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=0 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 1.507s
+W/AiAiAutofill( 1636): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+W/JobServiceContext(  521): Sending onNetworkChanged for a job that isn't started. JobStatus{29e7f95 #u0a134/110 com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10134 NET READY}
+D/Capacitor( 2345): Handling local request: https://localhost/fonts/ecea81d5b4.woff2
+D/Capacitor( 2345): Handling local request: https://localhost/fonts/8143a9d7a4.woff2
+I/Launcher.IconCache( 1101): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{tr.butcem.app/tr.butcem.app.MainActivity}
+D/Capacitor( 2345): Handling local request: https://localhost/fonts/e3f2b0fb10.woff2
+D/Capacitor( 2345): Handling local request: https://localhost/fonts/611be241a4.woff2
+I/ChimeraSrvcProxy( 1414): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/JobService( 2973): onNetworkChanged() not implemented in org.chromium.android_webview.nonembedded.AwComponentUpdateService. Must override in a subclass.
+W/WPCategoryProvider( 3020): android.content.pm.PackageManager$NameNotFoundException: com.google.pixel.livewallpaper
+V/Capacitor/Plugin( 2345): To native (Capacitor plugin): callbackId: 96846703, pluginId: LocalNotifications, methodName: checkPermissions
+V/Capacitor( 2345): callback: 96846703, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+W/cr_AWNetworkFetcherTask( 2973): IOException during downloadToFile.
+W/cr_AWNetworkFetcherTask( 2973): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+W/cr_AWNetworkFetcherTask( 2973): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+E/PhenotypeFlagCommitter( 2467): java.util.concurrent.TimeoutException: Timed out waiting for Task
+I/AiAiEcho( 1636): AppFetcherImplV2 updateApps package:[tr.butcem.app], userId:[0], reason:[package is added.].
+W/AiAiFed ( 1636): java.lang.IllegalArgumentException: Unsupported response code3
+E/PhenotypeFlagCommitter( 3049): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/AsyncOperation( 1414): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/AsyncOperation( 1414): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+D/Capacitor( 2345): Handling local request: https://localhost/icon-192.png
+W/AsyncOperation( 1414): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+E/CCTFlatFileLogStore( 1414): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/AsyncOperation( 1414): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/ConfigFileUtils( 1461): Failed to read asset ChimeraModuleSetList.pb: java.io.FileNotFoundException: ChimeraModuleSetList.pb
+W/tr.butcem.app( 2345): Long monitor contention with owner ThreadPoolForeg (2644) at android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean)(ActivityThread.java:7330) waiters=0 in android.content.IContentProvider android.app.ActivityThread.acquireProvider(android.content.Context, java.lang.String, int, boolean) for 3.166s
+E/GmsCoreLogger( 1414): java.util.concurrent.ExecutionException: java.util.concurrent.TimeoutException
+E/GmsCoreLogger( 1414): Caused by: java.util.concurrent.TimeoutException
+E/FirebaseInstanceId( 1853): Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+D/ProfileInstaller( 2345): Installing profile for tr.butcem.app
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+E/SystemServiceRegistry(  985): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+V/DynamiteModule( 1847): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+W/Conscrypt( 1414): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1414): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/AiAiEcho( 1636): AppFetcherImpl onPackageChanged tr.butcem.app.
+I/AiAiEcho( 1636): AppIndexer Package:[tr.butcem.app] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1636): AppFetcherImplV2 updateApps package:[tr.butcem.app], userId:[0], reason:[package is updated.].
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+E/FirebaseInstanceId( 2467): Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+W/A       ( 1847): Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+W/A       ( 1847): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+W/A       ( 1847): Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+W/A       ( 1847): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+V/DynamiteModule( 1847): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+V/ActivityThread( 2345): getPackageInfo() caused update to cached ApplicationInfo for package tr.butcem.app
+E/SystemServiceRegistry(  985): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/Conscrypt( 1461): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1461): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/earchbox:search( 1847): Long monitor contention with owner ThreadPoolForeg (3624) at org.chromium.net.AndroidCertVerifyResult hc.b(byte[][], java.lang.String, java.lang.String)(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):36) waiters=0 in void hc.i() for 107ms
+W/WellbeingSettingsProvid( 1559): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 144188 nanoseconds delay) for lki@9800667[status=PENDING, info=[inputFuture=[lkh@8204c14[status=PENDING, setFuture=[ljp@866acbd[status=PENDING, info=[inputFuture=[lki@38752b2[status=PENDING, info=[inputFuture=[lki@37ca203[status=PENDING, info=[inputFuture=[lld@6c01580[status=PENDING, info=[futures=[lki@75657b9[status=PENDING, info=[inputFuture=[lki@93e7fe[status=PENDING, info=[inputFuture=[lmb@c1d5b5f[status=PENDING, info=[delegate=[lng@4d109ac[status=PENDING, setFuture=[lki@4fbb675[status=PENDING, info=[inputFuture=[lkh@442860a[status=PENDING, info=[inputFuture=[lmb@ae64e7b[status=PENDING, info=[delegate=[lng@e1b1498[status=PENDING, setFuture=[lkh@75e44f1[status=PENDING, info=[function=[propagating=[cac@f8af8d6]]]]]]]]]], function=[propagating=[bwd@1815757]]]]], function=[propagating=[bwc@f8e244]]]]]]]]]], function=[propagating=[bvr@3813f2d]]]]], function=[propagating=[cur@915cc62]]]]]]]], function=[propagating=[dce@85a11f3]]]]], function=[propagating=[bvq@4c3deb0]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[bwc@15fa129]]]]]]], function=[propagating=[bvq@7884cae]]]]
+W/Telephony( 1050): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Conscrypt( 1461): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1461): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{18eaee4 com.google.android.googlequicksearchbox/10132} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{b621f4d com.google.android.gm/10142} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{defa02 com.google.android.dialer/10128} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{ea93f13 com.google.android.rkpdapp/10170} BLOCKED
+I/AppsFilter(  521): interaction: PackageSetting{ef8932e tr.butcem.app/10192} -> PackageSetting{af9d550 com.google.android.contacts/10154} BLOCKED

@@ -1,0 +1,5 @@
+  Current WebView package (name, version): (com.google.android.webview, 74.0.3729.185)
+  Minimum targetSdkVersion: 29
+  Minimum WebView version code: 373018568
+  WebView package dirty: false
+  Any WebView package installed: true
