@@ -1,5 +1,5 @@
 // Bütçem service worker: uygulamayı internetsiz de açar.
-const CACHE = "butcem-v2";
+const CACHE = "butcem-v3";
 const DATA = "butcem-data"; // hatırlatma listesi ve gösterilenler
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
